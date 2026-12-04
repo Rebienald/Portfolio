@@ -641,7 +641,7 @@ ${normalizeKnowledge(ragContext)}
                             },
                         ],
                         temperature: 0.5,
-                        max_tokens: 1200,
+                        max_tokens: 2000,
                     },
                     Math.min(12000, remaining())
                 );
@@ -693,7 +693,7 @@ ${normalizeKnowledge(ragContext)}
                         contents: geminiContents,
                         generationConfig: {
                             temperature: 0.5,
-                            maxOutputTokens: 1200,
+                            maxOutputTokens: 2000,
                         },
                     },
                     Math.min(12000, remaining())

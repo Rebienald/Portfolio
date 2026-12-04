@@ -408,7 +408,8 @@ http.createServer(async (req, res) => {
         ".jpg": "image/jpeg",
         ".svg": "image/svg+xml",
     };
-    const safePath = path.normalize(req.url).replace(/^(\.\.[\/\\])+/, "");
+    const requestPath = decodeURIComponent(req.url.split("?")[0]);
+    const safePath = path.normalize(requestPath).replace(/^(\.\.[\/\\])+/, "");
     let filePath = path.join(__dirname, safePath === "/" ? "index.html" : safePath);
     const ext = path.extname(filePath).toLowerCase();
     fs.readFile(filePath, (err, content) => {
