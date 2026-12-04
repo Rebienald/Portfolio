@@ -2222,6 +2222,200 @@ const PROJECT_MODAL_DATA = {
         liveBtnText: "View Source Code on GitHub",
         isPrivate: false,
     },
+    ipadpdf: {
+        id: "ipadpdf",
+        title: "AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices",
+        titleSub: "AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices",
+        badges: [
+            {
+                text: "OFFLINE-FIRST AI TOOL",
+                class: "primary",
+                icon: "fas fa-file-pdf",
+            },
+            {
+                text: "LOW-SPEC DEVICE OPTIMIZED",
+                class: "green",
+                icon: "fas fa-tablet-alt",
+            },
+            {
+                text: "OPEN SOURCE",
+                class: "secondary",
+                icon: "fas fa-code-branch",
+            },
+        ],
+        subtitle:
+            "An offline-first PDF reading and study platform that runs on legacy, low-memory devices. It pairs optimized document rendering with Gemini-powered quiz generation and document Q&A, SQLite library management, and Supabase synchronization.",
+        heroImage: "projectimages/ipadPDF.png",
+        heroTags: [
+            {
+                icon: "fas fa-tablet-alt",
+                text: "Optimized for First-Generation iPads (iOS 5, 256MB RAM)",
+            },
+            {
+                icon: "fas fa-brain",
+                text: "Gemini Quiz Generation & Document Q&A",
+            },
+            {
+                icon: "fas fa-database",
+                text: "SQLite Library + Supabase Storage Sync",
+            },
+        ],
+        techStack: [
+            {
+                name: "Flask",
+                icon: "devicon-flask-original",
+            },
+            {
+                name: "Python",
+                icon: "devicon-python-plain colored",
+            },
+            {
+                name: "PyMuPDF",
+                icon: "fas fa-file-pdf",
+                color: "#ef4444",
+            },
+            {
+                name: "Pillow",
+                icon: "fas fa-image",
+                color: "#f59e0b",
+            },
+            {
+                name: "SQLite",
+                icon: "devicon-sqlite-plain colored",
+            },
+            {
+                name: "Supabase Storage",
+                icon: "devicon-supabase-plain colored",
+            },
+            {
+                name: "Google Gemini API",
+                icon: "fas fa-robot",
+                color: "#38bdf8",
+            },
+            {
+                name: "HTML5 & CSS3",
+                icon: "devicon-html5-plain colored",
+            },
+        ],
+        features: [
+            {
+                icon: "fas fa-file-pdf",
+                title: "Offline-First PDF Rendering",
+                desc: "Developed an offline-first PDF reading platform using Flask, PyMuPDF, and Pillow, featuring optimized grayscale JPEG rendering to minimize memory consumption on first-generation iPads (iOS 5, 256MB RAM).",
+            },
+            {
+                icon: "fas fa-brain",
+                title: "AI Quiz Generation & Document Q&A",
+                desc: "Integrated Gemini-powered quiz generation (5–20 questions) with deduplication, caching, document-based Q&A, API key rotation, and backup-key failover.",
+            },
+            {
+                icon: "fas fa-database",
+                title: "Library, Sync & Offline Caching",
+                desc: "Implemented SQLite-based library and quiz management with Supabase Storage synchronization, background-threaded PDF rendering and backups, GZIP compression, and AppCache-powered offline caching.",
+            },
+        ],
+        liveUrl: "https://ipad-pdf.onrender.com/",
+        liveBtnText: "View Live App",
+        isPrivate: false,
+    },
+    localllm: {
+        id: "localllm",
+        title: "Local LLM- Powered Document-Aware Conversational AI Platform with GUI",
+        titleSub: "Local LLM- Powered Document-Aware Conversational AI Platform with GUI",
+        badges: [
+            {
+                text: "LOCAL LLM CHAT PLATFORM",
+                class: "primary",
+                icon: "fas fa-microchip",
+            },
+            {
+                text: "PRIVACY-FIRST OFFLINE",
+                class: "green",
+                icon: "fas fa-shield-alt",
+            },
+            {
+                text: "DOCUMENT-AWARE",
+                class: "secondary",
+                icon: "fas fa-file-alt",
+            },
+        ],
+        subtitle:
+            "A fully local, document-aware conversational AI web platform with a graphical chat interface. It connects to locally hosted Ollama models, streams responses in real time, ingests PDFs and code files, and persists multi-session history in SQLite — all without sending data to the cloud.",
+        heroImage: "projectimages/localAI.png",
+        heroTags: [
+            {
+                icon: "fas fa-bolt",
+                text: "Streaming Responses over Server-Sent Events",
+            },
+            {
+                icon: "fas fa-file-import",
+                text: "Drag-and-Drop PDF & Code Document Ingestion",
+            },
+            {
+                icon: "fas fa-history",
+                text: "SQLite Multi-Session Chat History",
+            },
+        ],
+        techStack: [
+            {
+                name: "Flask",
+                icon: "devicon-flask-original",
+            },
+            {
+                name: "Python",
+                icon: "devicon-python-plain colored",
+            },
+            {
+                name: "Ollama",
+                icon: "fas fa-microchip",
+                color: "#a78bfa",
+            },
+            {
+                name: "SQLite",
+                icon: "devicon-sqlite-plain colored",
+            },
+            {
+                name: "PyMuPDF",
+                icon: "fas fa-file-pdf",
+                color: "#ef4444",
+            },
+            {
+                name: "Server-Sent Events",
+                icon: "fas fa-bolt",
+                color: "#f59e0b",
+            },
+            {
+                name: "JavaScript",
+                icon: "devicon-javascript-plain colored",
+            },
+            {
+                name: "Marked.js",
+                icon: "fas fa-code",
+                color: "#38bdf8",
+            },
+        ],
+        features: [
+            {
+                icon: "fas fa-microchip",
+                title: "Local, Document-Aware AI Chat",
+                desc: "Developed a local, document-aware conversational AI platform with a Flask backend and a web-based chat GUI powered by self-hosted Ollama models, enabling fully offline model selection, Markdown-rendered responses, and privacy-first inference.",
+            },
+            {
+                icon: "fas fa-bolt",
+                title: "Real-Time Streaming & Document Ingestion",
+                desc: "Engineered real-time streaming chat over Server-Sent Events (SSE) with a 32K-token context window, plus drag-and-drop ingestion of PDFs and code/text files using PyMuPDF text extraction and attachment-aware prompting.",
+            },
+            {
+                icon: "fas fa-history",
+                title: "Multi-Session History & Model Switching",
+                desc: "Implemented SQLite-backed multi-session conversation history with a sidebar to create, title, load, and delete chats, alongside live model switching and graceful error handling when the local Ollama service is unavailable.",
+            },
+        ],
+        liveUrl:
+            "https://github.com/rebienalddev/AI-Integrated-Offline-PDF-Reader-and-Study-Assistant-for-Low-Spec-Devices",
+        liveBtnText: "View Source Code on GitHub",
+        isPrivate: false,
+    },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -2290,9 +2484,13 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <p class="proj-min-desc">${data.subtitle}</p>
                             </div>
 
-                            <div class="proj-min-hero">
+                            ${
+                                data.heroImage
+                                    ? `<div class="proj-min-hero">
                                 <img src="${data.heroImage}" alt="${data.title} Interface" class="proj-min-hero-img">
-                            </div>
+                            </div>`
+                                    : ""
+                            }
 
                             <div class="proj-min-body">
                                 <div class="proj-min-section">

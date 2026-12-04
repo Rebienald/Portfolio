@@ -24,11 +24,12 @@ module.exports = async function handler(req, res) {
         }
         const ragContext = await getRAGContext(userMsg, history);
         const reply = await queryAI(userMsg, ragContext, history);
-        await saveToGeneralBrain(sessionId, userMsg, reply);
-        return res.status(200).json({
+        res.status(200).json({
             status: "success",
             response: reply,
         });
+        saveToGeneralBrain(sessionId, userMsg, reply).catch(() => {});
+        return;
     } catch (err) {
         console.error("API Chat Handler Error:", err);
         return res.status(500).json({

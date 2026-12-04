@@ -113,6 +113,25 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Infrastructure & Hosting: Vercel serverless hosting paired with GitHub Actions automated CI/CD pipeline.
   * Live URL: https://rebkhei.vercel.app/
 
+10. AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices (August 2026):
+- Overview: Offline-first PDF reading and study platform built to run on legacy, low-memory devices such as first-generation iPads (iOS 5, 256MB RAM).
+- Technical Specifications:
+  * Backend: Python Flask server handling PDF parsing, quiz generation, and library management.
+  * PDF Rendering: PyMuPDF and Pillow with optimized grayscale JPEG rendering to minimize memory consumption.
+  * AI Features: Google Gemini-powered quiz generation (5-20 questions) with deduplication, caching, document-based Q&A, API key rotation, and backup-key failover.
+  * Storage & Sync: SQLite-based library and quiz management with Supabase Storage synchronization, background-threaded PDF rendering/backups, GZIP compression, and AppCache-powered offline caching.
+  * Live URL: https://ipad-pdf.onrender.com/
+  * Repository: https://github.com/rebienalddev/AI-Integrated-Offline-PDF-Reader-and-Study-Assistant-for-Low-Spec-Devices
+
+11. Local LLM-Powered Document-Aware Conversational AI Platform with GUI (June 2026):
+- Overview: Fully local, document-aware conversational AI web platform with a graphical chat interface, powered by self-hosted Ollama models for private, offline inference.
+- Technical Specifications:
+  * Backend: Python Flask server proxying requests to a local Ollama instance (/api/chat, /api/models, /api/parse-doc, /api/sessions).
+  * Chat & Streaming: Real-time token streaming over Server-Sent Events (SSE) with a 32K-token context window, live model selection, and Markdown-rendered responses (Marked.js).
+  * Document Ingestion: Drag-and-drop upload of PDFs and code/text files with text extraction and attachment-aware prompting.
+  * Persistence: SQLite-backed multi-session conversation history with a sidebar to create, title, load, and delete chats, plus graceful error handling when Ollama is offline.
+  * Data Privacy: 100% local inference; no data leaves the user's machine.
+
 Education:
 - Cavite State University - Imus: Bachelor of Science in Information Technology (2026 - Present) - Status: Active / Ongoing
 - STI College - Bacoor: TVL Track Major in Mobile App and Web Development (2024 - 2026) - Status: Completed. Awards: Graduated With Honors, Best in System Development, Best in Capstone Project.
@@ -238,6 +257,14 @@ const ALIAS_MAP = {
     voice: ["On-Device Intelligent Voice Assistant", "faster-whisper", "voice dictation"],
     dictation: ["On-Device Intelligent Voice Assistant", "faster-whisper", "voice dictation"],
     openwhisper: ["On-Device Intelligent Voice Assistant", "faster-whisper"],
+    ipadpdf: ["AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices", "PyMuPDF", "offline PDF reader"],
+    ipad: ["AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices"],
+    pdfreader: ["AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices"],
+    offlinereader: ["AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices"],
+    localllm: ["Local LLM-Powered Document-Aware Conversational AI Platform with GUI", "Ollama"],
+    ollama: ["Local LLM-Powered Document-Aware Conversational AI Platform with GUI", "Ollama"],
+    localai: ["Local LLM-Powered Document-Aware Conversational AI Platform with GUI"],
+    phiollama: ["Local LLM-Powered Document-Aware Conversational AI Platform with GUI"],
     portfolio: ["Portfolio", "Serverless RAG"],
     skills: ["Technical Skills", "Languages"],
     education: ["Cavite State University", "STI College"],
@@ -262,7 +289,7 @@ function extractSearchTerms(userQuery) {
     return Array.from(terms);
 }
 
-function postJSON(urlStr, headers, bodyObj) {
+function postJSON(urlStr, headers, bodyObj, timeoutMs = 20000) {
     return new Promise((resolve, reject) => {
         const url = new URL(urlStr);
         const postData = JSON.stringify(bodyObj);
@@ -296,7 +323,7 @@ function postJSON(urlStr, headers, bodyObj) {
             });
         });
         req.on("error", reject);
-        req.setTimeout(8000, () => {
+        req.setTimeout(timeoutMs, () => {
             req.destroy();
             reject(new Error("Timeout"));
         });
@@ -325,7 +352,8 @@ async function saveToGeneralBrain(sessionId, userMessage, assistantReply) {
                     session_id: String(sessionId || "anonymous").slice(0, 80),
                     saved_at: new Date().toISOString(),
                 },
-            }
+            },
+            4000
         );
     } catch (err) {
         console.warn("General Brain save notice:", err.message);
@@ -474,12 +502,35 @@ async function getRAGContext(userQuery, history = []) {
                 const cupChunk = FALLBACK_KNOWLEDGE.split("\n\n").find((sec) => sec.includes("Web-Based Ordering and Management System"));
                 if (cupChunk) allChunks.unshift(cupChunk);
             }
+            const injectFallbackIfMissing = (keywords, marker, heading) => {
+                const mentioned = terms.some((t) => keywords.some((k) => String(t).toLowerCase().includes(k)));
+                if (mentioned && !allChunks.some((c) => typeof c === "string" && c.includes(marker))) {
+                    const chunk = FALLBACK_KNOWLEDGE.split("\n\n").find((sec) => sec.includes(heading));
+                    if (chunk) allChunks.unshift(chunk);
+                }
+            };
+            injectFallbackIfMissing(
+                ["ipad", "offline pdf", "pdf reader", "study assistant", "low-spec", "low spec"],
+                "AI-Integrated Offline PDF Reader",
+                "AI-Integrated Offline PDF Reader"
+            );
+            injectFallbackIfMissing(
+                ["ollama", "local llm", "local ai", "phiollama", "document-aware"],
+                "Local LLM-Powered Document-Aware",
+                "Local LLM-Powered Document-Aware"
+            );
             const uniqueChunks = [...new Set(allChunks)];
             const memoryBlock = brainMemory
                 ? `--- GENERAL BRAIN (remembered conversations) ---\n${brainMemory}`
                 : "";
             if (uniqueChunks.length > 0) {
-                return [normalizeKnowledge(uniqueChunks.join("\n\n")), memoryBlock].filter(Boolean).join("\n\n");
+                return [
+                    normalizeKnowledge(uniqueChunks.join("\n\n")),
+                    normalizeKnowledge(FALLBACK_KNOWLEDGE),
+                    memoryBlock,
+                ]
+                    .filter(Boolean)
+                    .join("\n\n");
             }
         } catch (err) {
             console.warn("Supabase RAG notice:", err.message);
@@ -515,6 +566,8 @@ Use ONLY these exact project titles, verbatim:
 - Web-Based Ordering and Management System
 - Student Organization and Announcement Portal
 - On-Device Intelligent Voice Assistant
+- AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices
+- Local LLM-Powered Document-Aware Conversational AI Platform with GUI
 
 Never mention, repeat, or hint at any old nicknames or former project names. If the user mentions an old name, silently translate it to the exact project title above and reply without repeating the old name.
 Always say "6 peer testimonials", never 7.
@@ -527,6 +580,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
 2. HIGH-SIGNAL TECHNICAL HIGHLIGHTS & FLAGSHIP PROJECT RANKINGS:
    - Hardest & Flagship Projects: Rebienald's two hardest, best, and most demanding projects are strictly AI Integrated Gamified Programming Learning Platform (Best in Capstone & Best in System Development, complex full-stack PHP/MySQL gamified platform with built-in IDE & AI tutor) and AI Document Tutoring & Quiz Platform (his most technically challenging AI system, enterprise-grade PSR-4 OOP architecture, custom RAG pipeline, PDFChunker, and multi-LLM orchestration). Whenever asked about his hardest, best, most complex, or flagship project, ALWAYS highlight those two first.
    - Voice Assistant Context: On-Device Intelligent Voice Assistant is an innovative desktop utility and voice dictation controller built in Python/GTK 3, but is NOT his hardest project compared to the two flagship platforms above.
+   - Project Enumeration: When the user asks to list or enumerate projects, include ALL 10 projects from the knowledge base (one line each) and never omit, truncate, or stop early.
    - Full-Stack & Systems: Native PHP 8 (PSR-4 OOP, MVC, PDO), Node.js, C#, Java, ASP.NET, MySQL, SQLite, and Supabase (PostgreSQL).
    - Performance Craftsmanship: Zero heavy frontend framework bloat; ultra-fast Vanilla JavaScript ES6+, bespoke CSS3 design tokens, and HTML5 Canvas 2D graphics.
    - Production AI & RAG: Built custom RAG pipelines with semantic text chunking, SQLite FTS5 BM25 search, multi-LLM orchestration (Gemini & Groq), rate-limit cooldown algorithms, and prompt injection defense.
@@ -559,9 +613,12 @@ ${normalizeKnowledge(ragContext)}
               }))
               .slice(-6)
         : [];
+    const deadline = Date.now() + 25000;
+    const remaining = () => Math.max(0, deadline - Date.now());
     if (groqKey) {
-        const groqModels = ["openai/gpt-oss-120b", "qwen/qwen3.6-27b", "openai/gpt-oss-20b"];
+        const groqModels = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "allam-2-7b"];
         for (const model of groqModels) {
+            if (remaining() < 1500) break;
             try {
                 const groqUrl = "https://api.groq.com/openai/v1/chat/completions";
                 const res = await postJSON(
@@ -585,7 +642,8 @@ ${normalizeKnowledge(ragContext)}
                         ],
                         temperature: 0.5,
                         max_tokens: 1200,
-                    }
+                    },
+                    Math.min(12000, remaining())
                 );
                 if (res.status === 200 && res.data?.choices?.[0]?.message?.content) {
                     const rawText = res.data.choices[0].message.content;
@@ -598,7 +656,7 @@ ${normalizeKnowledge(ragContext)}
         }
     }
     if (geminiKey) {
-        const geminiModels = ["gemini-1.5-flash", "gemini-1.5-pro"];
+        const geminiModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"];
         const geminiContents = [
             ...sanitizedHistory.map((h) => ({
                 role: h.role === "assistant" ? "model" : "user",
@@ -618,6 +676,7 @@ ${normalizeKnowledge(ragContext)}
             },
         ];
         for (const model of geminiModels) {
+            if (remaining() < 1500) break;
             try {
                 const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiKey}`;
                 const res = await postJSON(
@@ -636,7 +695,8 @@ ${normalizeKnowledge(ragContext)}
                             temperature: 0.5,
                             maxOutputTokens: 1200,
                         },
-                    }
+                    },
+                    Math.min(12000, remaining())
                 );
                 if (res.status === 200 && res.data?.candidates?.[0]?.content?.parts?.[0]?.text) {
                     const rawText = res.data.candidates[0].content.parts[0].text;

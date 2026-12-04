@@ -1,6 +1,11 @@
 {
   "framework": null,
   "cleanUrls": true,
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30
+    }
+  },
   "headers": [
     {
       "source": "/(.*)\\.pdf",

@@ -1,7 +1,7 @@
 (function () {
     const CHAT_BACKEND_URL =
-        location.hostname === "localhost" || location.hostname === "127.0.0.1"
-            ? "https://rebkhei.vercel.app/api/chat"
+        (location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port !== "10000"
+            ? "http://localhost:10000/api/chat"
             : "/api/chat";
     const MAX_MESSAGES_PER_WINDOW = 8;
     const RATE_LIMIT_WINDOW_MS = 6e4;
@@ -340,17 +340,85 @@ An automated keep-alive system ensuring 24/7 cloud database availability:
 - 📡 **Automation**: Scheduled **GitHub Actions** cron running a **Node.js** ping client against PostgreSQL/Supabase REST endpoints.
 - 🛡️ **Zero Downtime**: Prevents Supabase cloud projects from auto-pausing during idle periods.
 - 🔗 **Repository**: [View Source](https://rebienalddev.github.io/PortPing/)`,
+        ipadpdf: `📄 **AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices** (Offline-First AI Tool - August 2026):
+
+An offline-first PDF reading and study platform optimized for legacy, low-memory devices like first-generation iPads (iOS 5, 256MB RAM):
+- 🖼️ **Low-Memory Rendering**: Flask, PyMuPDF, and Pillow with optimized grayscale JPEG rendering.
+- 🧠 **Gemini AI**: Quiz generation (5–20 questions), document-based Q&A, deduplication, caching, and API key rotation/failover.
+- 💾 **Storage & Sync**: SQLite library/quiz management, Supabase Storage synchronization, background rendering, GZIP compression, and AppCache offline support.
+- 🌐 **Live App**: [Open Live App](https://ipad-pdf.onrender.com/)`,
+        localllm: `🧠 **Local LLM- Powered Document-Aware Conversational AI Platform with GUI** (Privacy-First Local AI - June 2026):
+
+A fully local, document-aware chat platform with a web GUI powered by self-hosted Ollama models:
+- ⚡ **Streaming Chat**: Real-time Server-Sent Events with a 32K-token context window and Markdown rendering.
+- 📎 **Document Ingestion**: Drag-and-drop PDF and code/text files with text extraction and attachment-aware prompting.
+- 🗂️ **Multi-Session History**: SQLite-backed conversation storage with a sidebar to create, title, load, and delete chats.
+- 🔒 **100% Offline**: No data leaves the user's machine, with graceful handling when Ollama is offline.`,
         portfolio: `🎨 **Rebienald's Portfolio Architecture**:
 
 - ⚡ **Zero Framework Bloat**: Pure **Vanilla JS ES6+** and **CSS3 Design Tokens** with 60 FPS Canvas 2D graphics.
 - 🧠 **Dual-Engine AI**: Multi-LLM failover (**Groq + Gemini**) with Supabase pgvector RAG and prompt sanitization.
 - 🚀 **Serverless Infrastructure**: Hosted on **Vercel Serverless Functions** with automated GitHub CI/CD.`,
+        printportal: `🖨️ **Campus Printing & Queue Management System** (Full-Stack Campus Utility - June 2026):
+
+A web-based print job submission and queue management platform for campus print centers:
+- 📄 **Smart PDF Analysis**: Multi-engine page counting (pdfinfo, qpdf, Ghostscript) and PHP GD pixel-sampling color detection (>3% threshold).
+- 💰 **Dynamic Pricing**: Automated cost computation (₱3.00 B&W, ₱5.00 color per page × copies) with downloadable PNG receipts.
+- 📋 **Live Queue & Admin**: 30-second auto-refreshing public queue, password-protected admin dashboard, and automated 7-day temp file cleanup.
+- 🌐 **Live App**: [Open Demo](https://printportal.hstn.me/)`,
+        technophotobooth: `📸 **Web-Based Digital Photobooth and Photo Customization System** (Event Photobooth - 2025–2026):
+
+A browser-based photobooth built for campus events with live webcam capture and custom frame overlays:
+- 🎥 **Live Capture**: JavaScript Canvas + getUserMedia with multi-camera switching, countdown capture, mirror toggle, and photo filters.
+- 🖼️ **Customization**: Landscape/portrait frame overlays and slot-based multi-photo strip composition.
+- 🖨️ **Queue & Email**: Node.js/Express backend archiving strips to a local PHOTOBITS database, Nodemailer Gmail delivery, and a staff print-queue dashboard (pending/printed/discarded).
+- 🔗 **Live App**: [Open Demo](https://rebienalddev.github.io/TechnoPhotobooth/)`,
+        clubhub: `🏫 **Student Organization and Announcement Portal** (Role-Based Web Portal - April 2024):
+
+A PHP-based student organization management and announcement platform:
+- 🔐 **Role-Based Access**: Separate admin, student, and parent portals with session-based authentication and approval endpoints.
+- 🛡️ **Security**: Password hashing, session regeneration, login-attempt throttling, prepared statements, and AJAX-powered deletion.
+- 📢 **Features**: Audience-targeted announcements, event scheduling/tracking, parent feedback ticketing, and admin CRUD for users, events, and announcements.
+- 🌐 **Live App**: [Open Demo](https://spi-announcement-hub.free.nf/)`,
+        kaido: `🎙️ **On-Device Intelligent Voice Assistant** (Desktop Voice AI - July 2026):
+
+A Linux desktop voice assistant and dictation interface built in Python:
+- 🗣️ **Offline STT**: Faster-Whisper (Small English, CPU INT8) with VAD and vocabulary-biased prompting.
+- 🖥️ **GTK3 UI**: Push-to-talk background daemon, FFmpeg audio capture, phonetic correction, Edge TTS playback, and subprocess orchestration.
+- 🧠 **Agent Dispatch**: On-device LLM dispatch via FIFO and Agent API, D-Bus screen capture, and real-time token/context monitoring.
+- 🔗 **Repository**: [View Source](https://github.com/Rebienald/Kaido)`,
+        projects: `🗂️ **Rebienald's Complete Project Portfolio** (10 Projects):
+
+1. **AI Integrated Gamified Programming Learning Platform** — award-winning gamified programming education (PHP 8, MySQL).
+2. **AI Document Tutoring & Quiz Platform** — RAG-based AI study companion (PHP 8, SQLite FTS5, Gemini/Groq).
+3. **Automated Cloud Database Keep-Alive System** — GitHub Actions + Node.js Supabase uptime sentinel.
+4. **Campus Printing & Queue Management System** — PDF analysis, dynamic pricing, and live print queue (PHP 8, MySQL).
+5. **Web-Based Digital Photobooth and Photo Customization System** — Canvas webcam photobooth (JavaScript, Node.js/Express).
+6. **Web-Based Ordering and Management System** — 3-tier cafe ordering platform (PHP 8, PDO, MySQL).
+7. **Student Organization and Announcement Portal** — role-based admin/student/parent portal (PHP, MySQLi).
+8. **On-Device Intelligent Voice Assistant** — offline Linux voice dictation (Python, GTK3, Faster-Whisper).
+9. **AI-Integrated Offline PDF Reader and Study Assistant** — low-spec offline PDF reader (Flask, PyMuPDF, Gemini).
+10. **Local LLM-Powered Document-Aware Conversational AI Platform** — local Ollama chat with document ingestion (Flask, SQLite).
+
+Ask me about any of these for its architecture and highlights!`,
     };
     function getSmartLocalAnswer(query) {
         if (!query) return null;
         const q = query.toLowerCase().trim();
         if (/^(hi|hello|hey|kamusta|musta|good day|greetings)[!., ]*$/i.test(q)) {
             return "Hello! \uD83D\uDC4B I am the official AI Portfolio Ambassador for **Carpio Rebienald Khei (Reb)**, a full-stack developer and IT student at Cavite State University.\n\nFeel free to ask about Reb's flagship projects, technical skills, or 6 peer testimonials!";
+        }
+        if (
+            q.includes("all project") ||
+            (q.includes("list") && q.includes("project")) ||
+            q.includes("what projects") ||
+            q.includes("your projects") ||
+            q.includes("complete portfolio") ||
+            q.includes("what have you built") ||
+            q.includes("what did you build") ||
+            q.includes("everything you built")
+        ) {
+            return LOCAL_KNOWLEDGE.projects;
         }
         if (
             q.includes("best") ||
@@ -385,6 +453,64 @@ An automated keep-alive system ensuring 24/7 cloud database availability:
             q.includes("sentinel")
         ) {
             return LOCAL_KNOWLEDGE.portping;
+        }
+        if (
+            q.includes("ipad") ||
+            q.includes("offline pdf") ||
+            q.includes("pdf reader") ||
+            q.includes("study assistant") ||
+            q.includes("low-spec") ||
+            q.includes("low spec")
+        ) {
+            return LOCAL_KNOWLEDGE.ipadpdf;
+        }
+        if (
+            q.includes("ollama") ||
+            q.includes("local llm") ||
+            q.includes("local ai") ||
+            q.includes("phiollama") ||
+            q.includes("document-aware")
+        ) {
+            return LOCAL_KNOWLEDGE.localllm;
+        }
+        if (
+            q.includes("printportal") ||
+            q.includes("print portal") ||
+            q.includes("printhub") ||
+            q.includes("print") ||
+            q.includes("queue") ||
+            q.includes("receipt") ||
+            q.includes("ghostscript")
+        ) {
+            return LOCAL_KNOWLEDGE.printportal;
+        }
+        if (
+            q.includes("photobooth") ||
+            q.includes("photo booth") ||
+            q.includes("photobits") ||
+            q.includes("bits booth") ||
+            q.includes("technophotobooth")
+        ) {
+            return LOCAL_KNOWLEDGE.technophotobooth;
+        }
+        if (
+            q.includes("clubhub") ||
+            q.includes("club hub") ||
+            q.includes("club management") ||
+            q.includes("organization portal") ||
+            q.includes("announcement")
+        ) {
+            return LOCAL_KNOWLEDGE.clubhub;
+        }
+        if (
+            q.includes("kaido") ||
+            q.includes("voice assistant") ||
+            q.includes("voice dictation") ||
+            q.includes("dictation") ||
+            q.includes("faster-whisper") ||
+            q.includes("whisper")
+        ) {
+            return LOCAL_KNOWLEDGE.kaido;
         }
         if (
             q.includes("portfolio tech stack") ||
@@ -503,6 +629,44 @@ An automated keep-alive system ensuring 24/7 cloud database availability:
                     query: "What is the live URL of Web-Based Ordering and Management System and how is its database set up?",
                 },
             ];
+        } else if (
+            combined.includes("ipad") ||
+            combined.includes("offline pdf") ||
+            combined.includes("pdf reader")
+        ) {
+            chips = [
+                {
+                    label: "🧠 Local LLM Platform",
+                    query: "What is the Local LLM-Powered Document-Aware Conversational AI Platform?",
+                },
+                {
+                    label: "⚡ Keep-Alive System",
+                    query: "How does the Automated Cloud Database Keep-Alive System work?",
+                },
+                {
+                    label: "📬 Hire Rebienald",
+                    query: "How can I get in touch with Rebienald?",
+                },
+            ];
+        } else if (
+            combined.includes("ollama") ||
+            combined.includes("local llm") ||
+            combined.includes("localai")
+        ) {
+            chips = [
+                {
+                    label: "📄 Offline PDF Reader",
+                    query: "What is the AI-Integrated Offline PDF Reader and Study Assistant?",
+                },
+                {
+                    label: "🏆 Flagship Projects",
+                    query: "What are Rebienald's top flagship projects?",
+                },
+                {
+                    label: "📬 Hire Rebienald",
+                    query: "How can I get in touch with Rebienald?",
+                },
+            ];
         } else {
             chips = [
                 {
@@ -557,34 +721,63 @@ An automated keep-alive system ensuring 24/7 cloud database availability:
             }, 400);
             return;
         }
+        const qLower = query.toLowerCase();
+        const wantsAllProjects =
+            qLower.includes("all project") ||
+            (qLower.includes("list") && qLower.includes("project")) ||
+            qLower.includes("what projects") ||
+            qLower.includes("your projects") ||
+            qLower.includes("complete portfolio") ||
+            qLower.includes("what have you built") ||
+            qLower.includes("what did you build") ||
+            qLower.includes("everything you built");
+        if (wantsAllProjects) {
+            const fullProjects = sanitizeOutgoingAndIncomingText(LOCAL_KNOWLEDGE.projects);
+            appendMessage("bot", fullProjects);
+            conversationHistory.push({ role: "assistant", content: fullProjects });
+            if (conversationHistory.length > 16) {
+                conversationHistory.splice(0, conversationHistory.length - 16);
+            }
+            updateSuggestionChips(query, fullProjects);
+            return;
+        }
         if (sendBtn) sendBtn.disabled = true;
         if (input) input.disabled = true;
         showTypingIndicator();
         try {
             const payload = {
                 message: query,
-                history: conversationHistory.slice(-8),
+                history: conversationHistory.slice(0, -1).slice(-8),
             };
-            let response;
-            for (let attempt = 0; attempt < 2; attempt++) {
+            let response = null;
+            let lastError = null;
+            const maxAttempts = 3;
+            for (let attempt = 0; attempt < maxAttempts; attempt++) {
                 try {
                     const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 12000);
-                    response = await fetch(CHAT_BACKEND_URL, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal,
-                    });
-                    clearTimeout(timeoutId);
+                    const timeoutId = setTimeout(() => controller.abort(), 30000);
+                    try {
+                        response = await fetch(CHAT_BACKEND_URL, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(payload),
+                            signal: controller.signal,
+                        });
+                    } finally {
+                        clearTimeout(timeoutId);
+                    }
                     if (response && response.ok) break;
                 } catch (e) {
-                    if (attempt === 1) throw e;
-                    await new Promise((r) => setTimeout(r, 600));
+                    lastError = e;
+                    response = null;
+                }
+                if (attempt < maxAttempts - 1) {
+                    await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
                 }
             }
+            if (!response) throw lastError || new Error("Chat request failed");
             removeTypingIndicator();
             if (response.ok) {
                 const data = await response.json();

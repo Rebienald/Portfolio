@@ -2,6 +2,28 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+
+// Load local .env for local development (no external dependency needed)
+try {
+    const envFile = path.join(__dirname, ".env");
+    if (fs.existsSync(envFile)) {
+        for (const line of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
+            const match = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
+            if (!match) continue;
+            let value = match[2].trim();
+            if (
+                (value.startsWith('"') && value.endsWith('"')) ||
+                (value.startsWith("'") && value.endsWith("'"))
+            ) {
+                value = value.slice(1, -1);
+            }
+            if (!process.env[match[1]]) process.env[match[1]] = value;
+        }
+    }
+} catch (e) {
+    console.warn("Could not load .env:", e.message);
+}
+
 const { getRAGContext, queryAI } = require("./shared_rag.js");
 
 const PORT = process.env.PORT || 10000;
