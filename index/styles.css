@@ -4995,6 +4995,7 @@ section,
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
+        align-items: flex-start !important;
         grid-template-columns: none !important;
         width: max-content !important;
         gap: 1rem !important;
@@ -5010,5 +5011,9 @@ section,
         flex: 0 0 auto !important;
         height: auto !important;
         scroll-snap-align: start;
+    }
+    #testimonials .testimonial-deck-card .testi-card-body {
+        max-height: 180px;
+        overflow-y: auto;
     }
 }
