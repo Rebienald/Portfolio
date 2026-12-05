@@ -3412,6 +3412,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let cursorEl = null;
     let tooltipEl = null;
     let stopBtn = null;
+    let currentEl = null;
+    let rafPending = false;
 
     const steps = [
         {
@@ -3445,13 +3447,14 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 3400,
         },
         {
-            selector: "#education",
+            selector: "#education .stage-year.current",
+            fallbackSelector: "#education",
             title: "Education",
             text: "My academic journey and leadership roles from high school to Cavite State University.",
             duration: 3400,
         },
         {
-            selector: "#certifications .cert-card",
+            selector: "#certifications",
             title: "Certificates",
             text: "Verified certifications and achievements along the way.",
             duration: 3200,
@@ -3464,16 +3467,26 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
             selector: ".nav-ai-link",
-            fallbackSelector: ".hamburger",
+            mobileSelector: "#ask-ai input, #ask-ai textarea",
+            fallbackSelector: "#ask-ai",
             title: "AI Assistant",
             text: "Want to ask anything about my portfolio? Try the built-in AI Assistant!",
             duration: 3400,
-            noScroll: true,
         },
     ];
 
+    function onViewportChange() {
+        if (!isRunning || !currentEl || rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            if (isRunning && currentEl) positionElements(currentEl);
+        });
+    }
+
     function cleanup() {
         isRunning = false;
+        currentEl = null;
         if (demoTimer) clearTimeout(demoTimer);
         if (cursorEl) cursorEl.remove();
         if (tooltipEl) tooltipEl.remove();
@@ -3482,29 +3495,48 @@ document.addEventListener("DOMContentLoaded", () => {
         tooltipEl = null;
         stopBtn = null;
         document.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("resize", onViewportChange);
+        window.removeEventListener("scroll", onViewportChange, { passive: true });
     }
 
     function onKeyDown(e) {
         if (e.key === "Escape") cleanup();
     }
 
+    function getVisibleElement(step) {
+        const primarySelector = window.innerWidth <= 768 && step.mobileSelector ? step.mobileSelector : step.selector;
+        const candidates = document.querySelectorAll(primarySelector);
+        for (const candidate of candidates) {
+            const rect = candidate.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) return candidate;
+        }
+        if (step.fallbackSelector) {
+            const fallbacks = document.querySelectorAll(step.fallbackSelector);
+            for (const fb of fallbacks) {
+                const rect = fb.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) return fb;
+            }
+        }
+        return null;
+    }
+
     function positionElements(el) {
         if (!el || !cursorEl || !tooltipEl) return;
         const rect = el.getBoundingClientRect();
-        const targetX = Math.min(Math.max(rect.left + rect.width / 2, 40), window.innerWidth - 40);
-        const targetY = Math.min(Math.max(rect.top + Math.min(rect.height / 2, 140), 70), window.innerHeight - 100);
+        const targetX = Math.min(Math.max(rect.left + rect.width / 2, 16), window.innerWidth - 16);
+        const targetY = Math.min(Math.max(rect.top + Math.min(rect.height / 2, 140), 16), window.innerHeight - 16);
 
         cursorEl.style.left = targetX + "px";
         cursorEl.style.top = targetY + "px";
 
-        const tooltipW = 280;
-        let tipX = targetX + 20;
+        const tooltipW = Math.min(280, window.innerWidth - 32);
+        let tipX = targetX + 18;
         if (tipX + tooltipW > window.innerWidth - 16) {
-            tipX = Math.max(16, targetX - tooltipW - 20);
+            tipX = Math.max(16, targetX - tooltipW - 18);
         }
-        let tipY = targetY + 20;
+        let tipY = targetY + 18;
         if (tipY + 120 > window.innerHeight - 16) {
-            tipY = Math.max(70, targetY - 120);
+            tipY = Math.max(16, targetY - 120);
         }
 
         tooltipEl.style.left = tipX + "px";
@@ -3519,14 +3551,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const step = steps[index];
-        const el = document.querySelector(step.selector);
+        const el = getVisibleElement(step);
         if (!el) {
             runStep(index + 1);
             return;
         }
+        currentEl = el;
 
-        if (!step.noScroll) {
-            el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (el.id === "ask-ai" || !step.noScroll) {
+            if (!el.classList.contains("nav-ai-link")) {
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
         }
 
         tooltipEl.innerHTML = `<div class="demo-tooltip-title">${step.title}</div><div>${step.text}</div>`;
@@ -3536,7 +3571,7 @@ document.addEventListener("DOMContentLoaded", () => {
             positionElements(el);
             cursorEl.classList.add("clicking");
             setTimeout(() => cursorEl && cursorEl.classList.remove("clicking"), 220);
-        }, 450);
+        }, 700);
 
         demoTimer = setTimeout(() => runStep(index + 1), step.duration);
     }
@@ -3567,6 +3602,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.appendChild(tooltipEl);
         document.body.appendChild(stopBtn);
         document.addEventListener("keydown", onKeyDown);
+        window.addEventListener("resize", onViewportChange);
+        window.addEventListener("scroll", onViewportChange, { passive: true });
 
         runStep(0);
     });
