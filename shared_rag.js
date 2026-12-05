@@ -132,6 +132,16 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Persistence: SQLite-backed multi-session conversation history with a sidebar to create, title, load, and delete chats, plus graceful error handling when Ollama is offline.
   * Data Privacy: 100% local inference; no data leaves the user's machine.
 
+12. Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities (July 2026):
+- Overview: Automated Discord membership verification and subscription enforcement bot for Nas.io communities, linking Nas.io billing events to Discord server access.
+- Technical Specifications:
+  * Backend: Node.js with discord.js v14 and an Express webhook server.
+  * Subscription Sync: Zapier/Nas.io webhooks (/nas-signup, /nas-webhook) automatically whitelist new subscribers and revoke access when a membership expires.
+  * Commands: /link email-based account verification, a paginated /members subscriber directory with button navigation, and a bulk /prune-unsubscribed routine with permission and role-hierarchy safeguards.
+  * Persistence: Cloud-hosted MongoDB via Mongoose storing subscriber-to-Discord identity mappings, keeping payment status, server access, and automated kick logic in sync.
+  * Live URL: https://nasiobot.onrender.com/
+  * Repository: https://github.com/rebienalddev/nasiobot
+
 Education:
 - Cavite State University - Imus: Bachelor of Science in Information Technology (2026 - Present) - Status: Active / Ongoing
 - STI College - Bacoor: TVL Track Major in Mobile App and Web Development (2024 - 2026) - Status: Completed. Awards: Graduated With Honors, Best in System Development, Best in Capstone Project.
@@ -189,10 +199,6 @@ const LEGACY_PROJECT_NAMES = [
     ["SamAI", "AI Document Tutoring & Quiz Platform"],
     ["InfoWhiz", "AI Integrated Gamified Programming Learning Platform"],
     ["Info Whiz", "AI Integrated Gamified Programming Learning Platform"],
-    ["Nas.IO Bot", "Automated Cloud Database Keep-Alive System"],
-    ["Nas.IO", "Automated Cloud Database Keep-Alive System"],
-    ["NAS.IO", "Automated Cloud Database Keep-Alive System"],
-    ["nas.io", "Automated Cloud Database Keep-Alive System"],
     ["OpenWhisper", "On-Device Intelligent Voice Assistant"],
     ["openwhisper", "On-Device Intelligent Voice Assistant"],
 ].sort((a, b) => b[0].length - a[0].length);
@@ -207,7 +213,7 @@ function normalizeKnowledge(text) {
     }
     const matchCase = (match) => (match[0] === match[0].toUpperCase() ? "Developer" : "developer");
     return normalized
-        .replace(/\s*\([^)]*(?:Kaido|OpenWhisper|SamAI|Sam\s*AI|InfoWhiz|Info\s*Whiz|PortPing|Sentinel|Keep-Alive|PrintHub|Print\s*Portal|ClubHub|Club\s*Hub|Cup\s*Of\s*Story|cupofstory|Cup\s*Of\s*Coffee|cupofcoffee|TechnoBytes|Nas\.IO)[^)]*\)/gi, "")
+        .replace(/\s*\([^)]*(?:Kaido|OpenWhisper|SamAI|Sam\s*AI|InfoWhiz|Info\s*Whiz|PortPing|Sentinel|Keep-Alive|PrintHub|Print\s*Portal|ClubHub|Club\s*Hub|Cup\s*Of\s*Story|cupofstory|Cup\s*Of\s*Coffee|cupofcoffee|TechnoBytes)[^)]*\)/gi, "")
         .replace(/\s*\(formerly[^)]*\)/gi, "")
         .replace(/\b7\s+testimonials?\b/gi, "6 testimonials")
         .replace(/\bseven\s+testimonials?\b/gi, "6 testimonials")
@@ -234,7 +240,12 @@ const ALIAS_MAP = {
     sam: ["AI Document Tutoring & Quiz Platform"],
     portping: ["Automated Cloud Database Keep-Alive System", "ping.js"],
     ping: ["Automated Cloud Database Keep-Alive System"],
-    nas: ["Automated Cloud Database Keep-Alive System"],
+    nas: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "Discord bot"],
+    nasiobot: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "Discord bot", "Zapier webhooks", "MongoDB"],
+    nasio: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "Discord bot"],
+    discord: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "Discord bot"],
+    zapier: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "Zapier webhooks"],
+    gatekeeper: ["Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities", "subscription enforcement"],
     printportal: ["Campus Printing & Queue Management System", "print_jobs"],
     printhub: ["Campus Printing & Queue Management System"],
     printer: ["Campus Printing & Queue Management System"],
@@ -568,6 +579,7 @@ Use ONLY these exact project titles, verbatim:
 - On-Device Intelligent Voice Assistant
 - AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices
 - Local LLM-Powered Document-Aware Conversational AI Platform with GUI
+- Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities
 
 Never mention, repeat, or hint at any old nicknames or former project names. If the user mentions an old name, silently translate it to the exact project title above and reply without repeating the old name.
 Always say "6 peer testimonials", never 7.
@@ -580,7 +592,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
 2. HIGH-SIGNAL TECHNICAL HIGHLIGHTS & FLAGSHIP PROJECT RANKINGS:
    - Hardest & Flagship Projects: Rebienald's two hardest, best, and most demanding projects are strictly AI Integrated Gamified Programming Learning Platform (Best in Capstone & Best in System Development, complex full-stack PHP/MySQL gamified platform with built-in IDE & AI tutor) and AI Document Tutoring & Quiz Platform (his most technically challenging AI system, enterprise-grade PSR-4 OOP architecture, custom RAG pipeline, PDFChunker, and multi-LLM orchestration). Whenever asked about his hardest, best, most complex, or flagship project, ALWAYS highlight those two first.
    - Voice Assistant Context: On-Device Intelligent Voice Assistant is an innovative desktop utility and voice dictation controller built in Python/GTK 3, but is NOT his hardest project compared to the two flagship platforms above.
-   - Project Enumeration: When the user asks to list or enumerate projects, include ALL 10 projects from the knowledge base (one line each) and never omit, truncate, or stop early.
+   - Project Enumeration: When the user asks to list or enumerate projects, include ALL 11 projects from the knowledge base (one line each) and never omit, truncate, or stop early.
    - Full-Stack & Systems: Native PHP 8 (PSR-4 OOP, MVC, PDO), Node.js, C#, Java, ASP.NET, MySQL, SQLite, and Supabase (PostgreSQL).
    - Performance Craftsmanship: Zero heavy frontend framework bloat; ultra-fast Vanilla JavaScript ES6+, bespoke CSS3 design tokens, and HTML5 Canvas 2D graphics.
    - Production AI & RAG: Built custom RAG pipelines with semantic text chunking, SQLite FTS5 BM25 search, multi-LLM orchestration (Gemini & Groq), rate-limit cooldown algorithms, and prompt injection defense.

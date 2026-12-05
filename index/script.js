@@ -2416,6 +2416,104 @@ const PROJECT_MODAL_DATA = {
         liveBtnText: "View Source Code on GitHub",
         isPrivate: false,
     },
+    nasiobot: {
+        id: "nasiobot",
+        title: "Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities",
+        titleSub: "Automated Discord Subscription Gatekeeper & Member Management Bot",
+        badges: [
+            {
+                text: "DISCORD COMMUNITY AUTOMATION",
+                class: "primary",
+                icon: "fab fa-discord",
+            },
+            {
+                text: "SUBSCRIPTION ENFORCEMENT",
+                class: "green",
+                icon: "fas fa-user-shield",
+            },
+            {
+                text: "OPEN SOURCE",
+                class: "secondary",
+                icon: "fas fa-code-branch",
+            },
+        ],
+        subtitle:
+            "An automated Discord membership verification and subscription enforcement bot for Nas.io communities. It connects Nas.io billing events to Discord through Zapier webhooks, persists subscriber-to-Discord mappings in MongoDB, and automatically grants or revokes server access.",
+        heroImage: "projectimages/NASIOIMG.png",
+        heroTags: [
+            {
+                icon: "fas fa-bolt",
+                text: "Zapier Webhook Subscription Synchronization",
+            },
+            {
+                icon: "fas fa-database",
+                text: "MongoDB Subscriber Identity Mapping",
+            },
+            {
+                icon: "fas fa-user-slash",
+                text: "Automated Kick & Prune Enforcement",
+            },
+        ],
+        techStack: [
+            {
+                name: "Node.js",
+                icon: "devicon-nodejs-plain colored",
+            },
+            {
+                name: "Discord.js",
+                icon: "fab fa-discord",
+                color: "#5865F2",
+            },
+            {
+                name: "Express",
+                icon: "devicon-express-original",
+            },
+            {
+                name: "MongoDB",
+                icon: "devicon-mongodb-plain colored",
+            },
+            {
+                name: "Mongoose",
+                icon: "fas fa-leaf",
+                color: "#880000",
+            },
+            {
+                name: "Zapier",
+                icon: "fas fa-bolt",
+                color: "#ff4f00",
+            },
+            {
+                name: "Nas.io",
+                icon: "fas fa-globe",
+                color: "#22c55e",
+            },
+            {
+                name: "Render",
+                icon: "fas fa-server",
+                color: "#46e3b7",
+            },
+        ],
+        features: [
+            {
+                icon: "fas fa-bolt",
+                title: "Subscription Webhook Synchronization",
+                desc: "Developed a Node.js Discord bot (discord.js v14 + Express) integrated with Nas.io through Zapier webhooks, automatically whitelisting new subscribers on signup and revoking access when a membership expires.",
+            },
+            {
+                icon: "fas fa-user-check",
+                title: "Slash-Command Verification & Directory",
+                desc: "Implemented slash commands for email-based account linking and verification, a paginated subscriber directory with interactive button navigation, and a bulk /prune-unsubscribed routine with permission and role-hierarchy safeguards.",
+            },
+            {
+                icon: "fas fa-database",
+                title: "Cloud Subscriber Identity Mapping",
+                desc: "Persisted subscriber-to-Discord mappings in cloud-hosted MongoDB via Mongoose, keeping payment status, server access, and automated kick logic synchronized in real time.",
+            },
+        ],
+        liveUrl: "https://github.com/rebienalddev/nasiobot",
+        liveBtnText: "View Source Code on GitHub",
+        isPrivate: false,
+    },
 };
 
 document.addEventListener("DOMContentLoaded", () => {

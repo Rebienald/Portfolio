@@ -1,8 +1,17 @@
 (function () {
-    const CHAT_BACKEND_URL =
-        (location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port !== "10000"
-            ? "http://localhost:10000/api/chat"
-            : "/api/chat";
+    const CHAT_BACKEND_URLS = (() => {
+        const urls = [];
+        const host = location.hostname;
+        const isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
+        if (location.protocol === "http:" || location.protocol === "https:") {
+            urls.push("/api/chat");
+        }
+        if (isLocal) {
+            urls.push("http://localhost:10000/api/chat");
+            urls.push("https://rebkhei.vercel.app/api/chat");
+        }
+        return Array.from(new Set(urls));
+    })();
     const MAX_MESSAGES_PER_WINDOW = 8;
     const RATE_LIMIT_WINDOW_MS = 6e4;
     const chatTimestamps = [];
@@ -340,6 +349,13 @@ An automated keep-alive system ensuring 24/7 cloud database availability:
 - 📡 **Automation**: Scheduled **GitHub Actions** cron running a **Node.js** ping client against PostgreSQL/Supabase REST endpoints.
 - 🛡️ **Zero Downtime**: Prevents Supabase cloud projects from auto-pausing during idle periods.
 - 🔗 **Repository**: [View Source](https://rebienalddev.github.io/PortPing/)`,
+        nasiobot: `🤖 **Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities** (Discord Automation - July 2026):
+
+An automated Discord membership verification and subscription enforcement bot for Nas.io communities:
+- 🔗 **Subscription Sync**: **Zapier/Nas.io webhooks** automatically whitelist new subscribers and revoke access when a membership expires.
+- ✅ **Commands**: \`/link\` email-based account verification, a paginated \`/members\` subscriber directory, and a bulk \`/prune-unsubscribed\` routine with permission safeguards.
+- 🗄️ **Persistence**: **Node.js** + **discord.js v14** with **MongoDB** (Mongoose) storing subscriber-to-Discord identity mappings.
+- 🔗 **Repository**: [View Source](https://github.com/rebienalddev/nasiobot)`,
         ipadpdf: `📄 **AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices** (Offline-First AI Tool - August 2026):
 
 An offline-first PDF reading and study platform optimized for legacy, low-memory devices like first-generation iPads (iOS 5, 256MB RAM):
@@ -387,7 +403,7 @@ A Linux desktop voice assistant and dictation interface built in Python:
 - 🖥️ **GTK3 UI**: Push-to-talk background daemon, FFmpeg audio capture, phonetic correction, Edge TTS playback, and subprocess orchestration.
 - 🧠 **Agent Dispatch**: On-device LLM dispatch via FIFO and Agent API, D-Bus screen capture, and real-time token/context monitoring.
 - 🔗 **Repository**: [View Source](https://github.com/Rebienald/Kaido)`,
-        projects: `🗂️ **Rebienald's Complete Project Portfolio** (10 Projects):
+        projects: `🗂️ **Rebienald's Complete Project Portfolio** (11 Projects):
 
 1. **AI Integrated Gamified Programming Learning Platform** — award-winning gamified programming education (PHP 8, MySQL).
 2. **AI Document Tutoring & Quiz Platform** — RAG-based AI study companion (PHP 8, SQLite FTS5, Gemini/Groq).
@@ -399,6 +415,7 @@ A Linux desktop voice assistant and dictation interface built in Python:
 8. **On-Device Intelligent Voice Assistant** — offline Linux voice dictation (Python, GTK3, Faster-Whisper).
 9. **AI-Integrated Offline PDF Reader and Study Assistant** — low-spec offline PDF reader (Flask, PyMuPDF, Gemini).
 10. **Local LLM-Powered Document-Aware Conversational AI Platform** — local Ollama chat with document ingestion (Flask, SQLite).
+11. **Automated Discord Subscription Gatekeeper and Member Management Bot for Nas.io Communities** — Nas.io subscription enforcement Discord bot (Node.js, discord.js, MongoDB).
 
 Ask me about any of these for its architecture and highlights!`,
     };
@@ -444,11 +461,18 @@ Ask me about any of these for its architecture and highlights!`,
             return LOCAL_KNOWLEDGE.infowhiz;
         }
         if (
+            q.includes("nasiobot") ||
+            q.includes("nasio bot") ||
+            q.includes("nas.io bot") ||
+            q.includes("nas io bot") ||
+            q.includes("discord bot") ||
+            q.includes("discord")
+        ) {
+            return LOCAL_KNOWLEDGE.nasiobot;
+        }
+        if (
             q.includes("portping") ||
             q.includes("port ping") ||
-            q.includes("nas.io") ||
-            q.includes("nas io") ||
-            q.includes("nasio") ||
             q.includes("keep-alive") ||
             q.includes("sentinel")
         ) {
@@ -572,6 +596,21 @@ Ask me about any of these for its architecture and highlights!`,
                 {
                     label: "💼 Tech Skills Matrix",
                     query: "What backend and database technologies does Rebienald master?",
+                },
+            ];
+        } else if (combined.includes("nasiobot") || combined.includes("discord")) {
+            chips = [
+                {
+                    label: "🤖 Discord Bot Architecture",
+                    query: "How does the Nas.io Discord subscription bot verify and manage members?",
+                },
+                {
+                    label: "⚡ Keep-Alive Project",
+                    query: "Tell me about the Automated Cloud Database Keep-Alive System.",
+                },
+                {
+                    label: "📬 Hire Rebienald",
+                    query: "How can I get in touch with Rebienald for an opportunity?",
                 },
             ];
         } else if (combined.includes("portping") || combined.includes("sentinel") || combined.includes("supabase")) {
@@ -751,31 +790,34 @@ Ask me about any of these for its architecture and highlights!`,
             };
             let response = null;
             let lastError = null;
-            const maxAttempts = 3;
-            for (let attempt = 0; attempt < maxAttempts; attempt++) {
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 30000);
+            const maxAttempts = 2;
+            for (const endpoint of CHAT_BACKEND_URLS) {
+                for (let attempt = 0; attempt < maxAttempts; attempt++) {
                     try {
-                        response = await fetch(CHAT_BACKEND_URL, {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                            },
-                            body: JSON.stringify(payload),
-                            signal: controller.signal,
-                        });
-                    } finally {
-                        clearTimeout(timeoutId);
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 30000);
+                        try {
+                            response = await fetch(endpoint, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                },
+                                body: JSON.stringify(payload),
+                                signal: controller.signal,
+                            });
+                        } finally {
+                            clearTimeout(timeoutId);
+                        }
+                        if (response && response.ok) break;
+                    } catch (e) {
+                        lastError = e;
+                        response = null;
                     }
-                    if (response && response.ok) break;
-                } catch (e) {
-                    lastError = e;
-                    response = null;
+                    if (attempt < maxAttempts - 1) {
+                        await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+                    }
                 }
-                if (attempt < maxAttempts - 1) {
-                    await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
-                }
+                if (response && response.ok) break;
             }
             if (!response) throw lastError || new Error("Chat request failed");
             removeTypingIndicator();
