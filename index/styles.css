@@ -4896,3 +4896,10 @@ section,
         justify-content: center;
     }
 }
+
+/* AI assistant section is mobile-only; desktop uses the full AI page */
+@media (min-width: 769px) {
+    .ai-section {
+        display: none !important;
+    }
+}
