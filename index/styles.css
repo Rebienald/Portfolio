@@ -4091,7 +4091,6 @@ body .text-gradient-accent {
 html.modal-open,
 body.modal-open {
     overflow: hidden !important;
-    height: 100% !important;
 }
 
 .samai-modal-overlay.active .samai-modal-container,

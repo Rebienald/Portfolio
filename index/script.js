@@ -2622,8 +2622,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
     }
+    let modalScrollY = 0;
     window.openProjectModal = function (projectId) {
         if (!projectModal) return;
+        if (!projectModal.classList.contains("active")) {
+            modalScrollY = window.scrollY || window.pageYOffset || 0;
+        }
         renderProjectModal(projectId);
         projectModal.classList.add("active");
         projectModal.setAttribute("aria-hidden", "false");
@@ -2639,6 +2643,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = "";
         document.documentElement.classList.remove("modal-open");
         document.body.classList.remove("modal-open");
+        requestAnimationFrame(() => window.scrollTo({ top: modalScrollY, left: 0, behavior: "instant" }));
         playClickSound();
     };
     window.openSamaiModal = () => window.openProjectModal("samai");
