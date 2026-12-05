@@ -4849,3 +4849,50 @@ section,
         mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
 }
+
+/* AI assistant section (home page inline chat) */
+.ai-section {
+    padding: 6rem 0 4rem;
+    position: relative;
+    width: 100%;
+}
+.ai-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.ai-section-header h2,
+.ai-section-header p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+.ai-section-header p {
+    margin: 0 auto 1.25rem;
+    max-width: 640px;
+}
+.ai-section-fullscreen-btn {
+    margin: 0 auto;
+}
+.ai-section-mount {
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .ai-section {
+        padding: 2.5rem 0 2rem;
+    }
+    .ai-section-header {
+        align-items: stretch;
+        text-align: left;
+    }
+    .ai-section-header p {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .ai-section-fullscreen-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -45,7 +45,7 @@
         return PROMPT_INJECTION_PATTERNS.some((pattern) => pattern.test(text));
     }
     function initChatbotDOM() {
-        if (document.getElementById("chatbotTrigger")) return;
+        if (document.getElementById("chatbotTrigger") || document.getElementById("chatbotWindow")) return;
         const container = document.createElement("div");
         container.id = "rag-chatbot-root";
         container.innerHTML = `
@@ -101,7 +101,34 @@
         </form>
         </div>
         `;
-        document.body.appendChild(container);
+        const mount = document.getElementById("aiSectionMount");
+        if (mount) {
+            const trigger = container.querySelector("#chatbotTrigger");
+            if (trigger) trigger.remove();
+            const windowEl = container.querySelector("#chatbotWindow");
+            if (windowEl) {
+                windowEl.classList.add("chat-embed", "open");
+                windowEl.setAttribute("role", "region");
+            }
+            const expandBtn = container.querySelector("#chatExpandBtn");
+            if (expandBtn) expandBtn.remove();
+            const closeBtn = container.querySelector("#chatCloseBtn");
+            if (closeBtn) closeBtn.remove();
+            const actions = container.querySelector(".chat-header-actions");
+            if (actions) {
+                const link = document.createElement("a");
+                link.href = "ai.html";
+                link.className = "chat-header-btn chat-fullscreen-link";
+                link.setAttribute("aria-label", "Open AI assistant full screen");
+                link.setAttribute("title", "Open full screen");
+                link.innerHTML =
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+                actions.appendChild(link);
+            }
+            mount.appendChild(container);
+        } else {
+            document.body.appendChild(container);
+        }
     }
     
     const BANNED_PROJECT_MAPPINGS = [
@@ -141,10 +168,6 @@
         ["SamAI", "AI Document Tutoring & Quiz Platform"],
         ["InfoWhiz", "AI Integrated Gamified Programming Learning Platform"],
         ["Info Whiz", "AI Integrated Gamified Programming Learning Platform"],
-        ["Nas.IO Bot", "Automated Cloud Database Keep-Alive System"],
-        ["Nas.IO", "Automated Cloud Database Keep-Alive System"],
-        ["NAS.IO", "Automated Cloud Database Keep-Alive System"],
-        ["nas.io", "Automated Cloud Database Keep-Alive System"],
         ["OpenWhisper", "On-Device Intelligent Voice Assistant"],
         ["openwhisper", "On-Device Intelligent Voice Assistant"],
     ].sort((a, b) => b[0].length - a[0].length);
@@ -158,7 +181,7 @@
             normalized = normalized.replace(new RegExp(pattern, "gi"), exactTitle);
         }
         return normalized
-            .replace(/\s*\([^)]*(?:Kaido|OpenWhisper|SamAI|Sam\\s*AI|InfoWhiz|Info\\s*Whiz|PortPing|Sentinel|Keep-Alive|PrintHub|Print\\s*Portal|ClubHub|Club\\s*Hub|Cup\\s*Of\\s*Story|cupofstory|Cup\\s*Of\\s*Coffee|cupofcoffee|TechnoBytes|Nas\\.IO)[^)]*\)/gi, "")
+            .replace(/\s*\([^)]*(?:Kaido|OpenWhisper|SamAI|Sam\\s*AI|InfoWhiz|Info\\s*Whiz|PortPing|Sentinel|Keep-Alive|PrintHub|Print\\s*Portal|ClubHub|Club\\s*Hub|Cup\\s*Of\\s*Story|cupofstory|Cup\\s*Of\\s*Coffee|cupofcoffee|TechnoBytes)[^)]*\)/gi, "")
             .replace(/\s*\(formerly[^)]*\)/gi, "")
             .replace(/\b7\s+testimonials?\b/gi, "6 testimonials")
             .replace(/\bseven\s+testimonials?\b/gi, "6 testimonials")
@@ -897,6 +920,7 @@ Ask me about any of these for its architecture and highlights!`,
         }
     }
     function attachEventListeners() {
+        const isEmbed = !!document.getElementById("aiSectionMount");
         const trigger = document.getElementById("chatbotTrigger");
         const windowEl = document.getElementById("chatbotWindow");
         const closeBtn = document.getElementById("chatCloseBtn");
@@ -929,7 +953,7 @@ Ask me about any of these for its architecture and highlights!`,
                 toggleExpandChatbot();
             });
         }
-        if (headerEl) {
+        if (headerEl && !isEmbed) {
             headerEl.addEventListener("dblclick", (e) => {
                 if (e.target.closest("button")) return;
                 if (window.innerWidth >= 600) {
@@ -938,13 +962,13 @@ Ask me about any of these for its architecture and highlights!`,
             });
         }
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && windowEl && windowEl.classList.contains("open")) {
+            if (!isEmbed && e.key === "Escape" && windowEl && windowEl.classList.contains("open")) {
                 windowEl.classList.remove("open");
                 trigger?.classList.remove("active");
             }
         });
         try {
-            if (window.innerWidth >= 600 && localStorage.getItem("reb_chatbot_expanded") === "true") {
+            if (!isEmbed && window.innerWidth >= 600 && localStorage.getItem("reb_chatbot_expanded") === "true") {
                 toggleExpandChatbot(true);
             }
         } catch (e) {}

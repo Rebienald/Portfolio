@@ -768,3 +768,54 @@ body.ai-page .chatbot-window.expanded .chat-input {
         padding-right: 1rem;
     }
 }
+
+/* Embedded AI section on the home page (inline, not full screen) */
+#aiSectionMount {
+    width: 100%;
+}
+
+#aiSectionMount #rag-chatbot-root {
+    width: 100%;
+}
+
+#aiSectionMount .chatbot-window.chat-embed {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 100%;
+    height: 560px;
+    max-height: 72vh;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    box-shadow: var(--chat-shadow);
+}
+
+#aiSectionMount .chat-header {
+    cursor: default;
+}
+
+#aiSectionMount .chat-fullscreen-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+#aiSectionMount .chat-fullscreen-link svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+@media (max-width: 768px) {
+    #aiSectionMount .chatbot-window.chat-embed {
+        height: 60vh;
+        max-height: 500px;
+    }
+}
