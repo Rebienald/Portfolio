@@ -4833,16 +4833,16 @@ section,
 }
 
 #certifications .certs-marquee {
-    width: calc(100% - 4rem);
-    margin-left: 2rem;
-    margin-right: 2rem;
+    width: calc(100% - 1rem);
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
 }
 
 @media (max-width: 768px) {
     #certifications .certs-marquee {
-        width: calc(100% - 2rem);
-        margin-left: 1rem;
-        margin-right: 1rem;
+        width: calc(100% - 0.5rem);
+        margin-left: 0.25rem;
+        margin-right: 0.25rem;
     }
 }
 
@@ -4953,6 +4953,57 @@ section,
     #work .project-card,
     #work a.project-card,
     #work .glass-card.project-card {
+        width: 78vw !important;
+        max-width: 320px !important;
+        min-width: 260px !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        scroll-snap-align: start;
+    }
+}
+
+/* Mobile: peer testimonials scroll horizontally with a visible orange scrollbar */
+@media (max-width: 768px) {
+    #testimonials .testimonials-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0.5rem 1rem 1rem !important;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin !important;
+        scrollbar-color: #ff7a18 rgba(255, 255, 255, 0.12) !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar {
+        display: block !important;
+        height: 6px !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-radius: 0 !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-thumb {
+        background: #ff7a18 !important;
+        border-radius: 0 !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-thumb:hover {
+        background: #ff9a4d !important;
+    }
+    #testimonials .testimonials-grid-group {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        grid-template-columns: none !important;
+        width: max-content !important;
+        gap: 1rem !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+    #testimonials .testimonial-deck-card {
         width: 78vw !important;
         max-width: 320px !important;
         min-width: 260px !important;
