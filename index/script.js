@@ -3402,3 +3402,172 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tick();
 })();
+
+(function initPortfolioDemo() {
+    const startBtn = document.getElementById("tryMeDemoBtn");
+    if (!startBtn) return;
+
+    let isRunning = false;
+    let demoTimer = null;
+    let cursorEl = null;
+    let tooltipEl = null;
+    let stopBtn = null;
+
+    const steps = [
+        {
+            selector: "#about .btn-primary",
+            title: "Email Me",
+            text: "Want to reach out? Click here to send me an email.",
+            duration: 3000,
+        },
+        {
+            selector: "#downloadCvBtn",
+            title: "Download CV",
+            text: "Click here to download my latest CV.",
+            duration: 3000,
+        },
+        {
+            selector: "#testimonials .testimonial-deck-card",
+            title: "Peer Testimonials",
+            text: "Real feedback from teammates and peers I have worked with. Scroll horizontally on mobile!",
+            duration: 3600,
+        },
+        {
+            selector: "#work .project-card",
+            title: "Projects",
+            text: "Click any project card to explore my web, mobile, Windows, and Discord bot projects.",
+            duration: 3600,
+        },
+        {
+            selector: "#expertise .tech-float-card, #expertise .skill-logo-btn",
+            title: "Expertise",
+            text: "Hover or tap any tech logo to see the tools and languages I use.",
+            duration: 3400,
+        },
+        {
+            selector: "#education",
+            title: "Education",
+            text: "My academic journey and leadership roles from high school to Cavite State University.",
+            duration: 3400,
+        },
+        {
+            selector: "#certifications .cert-card",
+            title: "Certificates",
+            text: "Verified certifications and achievements along the way.",
+            duration: 3200,
+        },
+        {
+            selector: "#openGuestbookModalBtn",
+            title: "Feedback",
+            text: "Click this button to leave a message or feedback in the guestbook!",
+            duration: 3400,
+        },
+        {
+            selector: ".nav-ai-link",
+            fallbackSelector: ".hamburger",
+            title: "AI Assistant",
+            text: "Want to ask anything about my portfolio? Try the built-in AI Assistant!",
+            duration: 3400,
+            noScroll: true,
+        },
+    ];
+
+    function cleanup() {
+        isRunning = false;
+        if (demoTimer) clearTimeout(demoTimer);
+        if (cursorEl) cursorEl.remove();
+        if (tooltipEl) tooltipEl.remove();
+        if (stopBtn) stopBtn.remove();
+        cursorEl = null;
+        tooltipEl = null;
+        stopBtn = null;
+        document.removeEventListener("keydown", onKeyDown);
+    }
+
+    function onKeyDown(e) {
+        if (e.key === "Escape") cleanup();
+    }
+
+    function positionElements(el) {
+        if (!el || !cursorEl || !tooltipEl) return;
+        const rect = el.getBoundingClientRect();
+        const targetX = Math.min(Math.max(rect.left + rect.width / 2, 40), window.innerWidth - 40);
+        const targetY = Math.min(Math.max(rect.top + Math.min(rect.height / 2, 140), 70), window.innerHeight - 100);
+
+        cursorEl.style.left = targetX + "px";
+        cursorEl.style.top = targetY + "px";
+
+        const tooltipW = 280;
+        let tipX = targetX + 20;
+        if (tipX + tooltipW > window.innerWidth - 16) {
+            tipX = Math.max(16, targetX - tooltipW - 20);
+        }
+        let tipY = targetY + 20;
+        if (tipY + 120 > window.innerHeight - 16) {
+            tipY = Math.max(70, targetY - 120);
+        }
+
+        tooltipEl.style.left = tipX + "px";
+        tooltipEl.style.top = tipY + "px";
+    }
+
+    function runStep(index) {
+        if (!isRunning) return;
+        if (index >= steps.length) {
+            cleanup();
+            return;
+        }
+
+        const step = steps[index];
+        const el = document.querySelector(step.selector);
+        if (!el) {
+            runStep(index + 1);
+            return;
+        }
+
+        if (!step.noScroll) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        tooltipEl.innerHTML = `<div class="demo-tooltip-title">${step.title}</div><div>${step.text}</div>`;
+
+        setTimeout(() => {
+            if (!isRunning) return;
+            positionElements(el);
+            cursorEl.classList.add("clicking");
+            setTimeout(() => cursorEl && cursorEl.classList.remove("clicking"), 220);
+        }, 450);
+
+        demoTimer = setTimeout(() => runStep(index + 1), step.duration);
+    }
+
+    startBtn.addEventListener("click", () => {
+        if (isRunning) {
+            cleanup();
+            return;
+        }
+        isRunning = true;
+
+        cursorEl = document.createElement("div");
+        cursorEl.className = "demo-cursor";
+        cursorEl.style.left = "50%";
+        cursorEl.style.top = "50%";
+
+        tooltipEl = document.createElement("div");
+        tooltipEl.className = "demo-tooltip";
+        tooltipEl.style.left = "50%";
+        tooltipEl.style.top = "55%";
+
+        stopBtn = document.createElement("button");
+        stopBtn.className = "demo-stop-btn";
+        stopBtn.textContent = "Stop Demo (Esc)";
+        stopBtn.addEventListener("click", cleanup);
+
+        document.body.appendChild(cursorEl);
+        document.body.appendChild(tooltipEl);
+        document.body.appendChild(stopBtn);
+        document.addEventListener("keydown", onKeyDown);
+
+        runStep(0);
+    });
+})();
