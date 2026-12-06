@@ -3372,6 +3372,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "AI Integration Specialist",
         "Automation",
         "Student Leader",
+        "Academic Achiever",
     ];
 
     let roleIndex = 0;
