@@ -3369,6 +3369,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Mobile App Developer",
         "Windows App Developer",
         "Discord Bot Developer",
+        "AI Integration Specialist",
+        "Automation",
         "Student Leader",
     ];
 
