@@ -3457,12 +3457,6 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 3400,
         },
         {
-            selector: "#certifications",
-            title: "Certificates",
-            text: "Verified certifications and achievements along the way.",
-            duration: 3200,
-        },
-        {
             selector: "#openGuestbookModalBtn",
             title: "Feedback",
             text: "Click this button to leave a message or feedback in the guestbook!",
