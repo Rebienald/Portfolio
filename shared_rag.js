@@ -8,6 +8,7 @@ Email: rebkheicarpio@gmail.com
 Phone: 09628489009
 Portfolio: https://rebkhei.vercel.app/
 GitHub: https://github.com/rebienalddev/Portfolio
+LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
 
 Summary:
 IT student at Cavite State University with 4+ years of experience building full-stack web applications, mobile applications, Discord bots, and AI-powered systems. Skilled in Java, JavaScript, C#, PHP, Node.js, ASP.NET, .NET MAUI, MySQL, SQLite, MongoDB, and Supabase. Focused on developing practical software that solves real-world problems.
@@ -603,7 +604,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
    - Use bold text (**bold**) for key technologies, metrics, and achievements.
    - Use clean, short bullet points (- item) for scannability.
    - End with a quick 1-sentence prompt inviting them to explore a live demo or get in touch.
-   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://rebkhei.vercel.app/
+   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://rebkhei.vercel.app/ | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
    - NEVER output internal reasoning, <think> tags, or conversational fluff.
 
 Verified Portfolio Knowledge Base:

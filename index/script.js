@@ -3417,6 +3417,32 @@ document.addEventListener("DOMContentLoaded", () => {
     let stopBtn = null;
     let currentEl = null;
     let rafPending = false;
+    let trackRaf = null;
+
+    const isDesktop = () => window.innerWidth > 768;
+
+    function stopTracking() {
+        if (trackRaf) cancelAnimationFrame(trackRaf);
+        trackRaf = null;
+    }
+
+    function startTracking(el) {
+        stopTracking();
+        if (!isDesktop() || !cursorEl || !tooltipEl) return;
+        cursorEl.classList.add("no-glide");
+        tooltipEl.classList.add("no-glide");
+        const loop = () => {
+            if (!isRunning || currentEl !== el) return;
+            positionElements(el);
+            trackRaf = requestAnimationFrame(loop);
+        };
+        trackRaf = requestAnimationFrame(loop);
+    }
+
+    function clearNoGlide() {
+        if (cursorEl) cursorEl.classList.remove("no-glide");
+        if (tooltipEl) tooltipEl.classList.remove("no-glide");
+    }
 
     const steps = [
         {
@@ -3457,6 +3483,13 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 3400,
         },
         {
+            selector: "#certifications .section-header",
+            fallbackSelector: "#certifications",
+            title: "Certificates",
+            text: "Verified programming certifications from FreeCodeCamp, HackerRank, and more.",
+            duration: 3400,
+        },
+        {
             selector: "#openGuestbookModalBtn",
             title: "Feedback",
             text: "Click this button to leave a message or feedback in the guestbook!",
@@ -3469,6 +3502,14 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "AI Assistant",
             text: "Want to ask anything about my portfolio? Try the built-in AI Assistant!",
             duration: 3400,
+        },
+        {
+            selector: ".nav-linkedin-link",
+            title: "LinkedIn",
+            text: "Let's connect on LinkedIn for updates and professional opportunities.",
+            duration: 3200,
+            desktopOnly: true,
+            noScroll: true,
         },
     ];
 
@@ -3484,6 +3525,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function cleanup() {
         isRunning = false;
         currentEl = null;
+        stopTracking();
         if (demoTimer) clearTimeout(demoTimer);
         if (cursorEl) cursorEl.remove();
         if (tooltipEl) tooltipEl.remove();
@@ -3548,11 +3590,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const step = steps[index];
+        if (step.desktopOnly && !isDesktop()) {
+            runStep(index + 1);
+            return;
+        }
         const el = getVisibleElement(step);
         if (!el) {
             runStep(index + 1);
             return;
         }
+        stopTracking();
+        clearNoGlide();
         currentEl = el;
 
         if (el.id === "ask-ai" || !step.noScroll) {
@@ -3569,6 +3617,12 @@ document.addEventListener("DOMContentLoaded", () => {
             cursorEl.classList.add("clicking");
             setTimeout(() => cursorEl && cursorEl.classList.remove("clicking"), 220);
         }, 700);
+
+        if (isDesktop()) {
+            setTimeout(() => {
+                if (isRunning && currentEl === el) startTracking(el);
+            }, 1500);
+        }
 
         demoTimer = setTimeout(() => runStep(index + 1), step.duration);
     }
