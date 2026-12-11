@@ -1788,7 +1788,7 @@ const PROJECT_MODAL_DATA = {
                 desc: "Sends formatted strips directly to connected print dialogs while providing immediate high-resolution PNG downloads for social media sharing.",
             },
         ],
-        liveUrl: "https://rebienalddev.github.io/TechnoPhotobooth/",
+        liveUrl: "https://rebienalddev.github.io/BITS/",
         liveBtnText: "View Live Photobooth",
         isPrivate: false,
     },

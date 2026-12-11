@@ -411,7 +411,7 @@ A browser-based photobooth built for campus events with live webcam capture and 
 - 🎥 **Live Capture**: JavaScript Canvas + getUserMedia with multi-camera switching, countdown capture, mirror toggle, and photo filters.
 - 🖼️ **Customization**: Landscape/portrait frame overlays and slot-based multi-photo strip composition.
 - 🖨️ **Queue & Email**: Node.js/Express backend archiving strips to a local PHOTOBITS database, Nodemailer Gmail delivery, and a staff print-queue dashboard (pending/printed/discarded).
-- 🔗 **Live App**: [Open Demo](https://rebienalddev.github.io/TechnoPhotobooth/)`,
+- 🔗 **Live App**: [Open Demo](https://rebienalddev.github.io/BITS/)`,
         clubhub: `🏫 **Student Organization and Announcement Portal** (Role-Based Web Portal - April 2024):
 
 A PHP-based student organization management and announcement platform:

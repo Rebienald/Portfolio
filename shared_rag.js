@@ -73,7 +73,7 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Webcam Streaming: HTML5 MediaDevices API ('navigator.mediaDevices.getUserMedia') for real-time video capture.
   * Composition Engine: HTML5 Canvas API ('HTMLCanvasElement.getContext(2d)') for real-time frame overlay blending, sticker composition, image filters, and composite PNG rendering.
   * Frontend: JavaScript ES6+, HTML5, CSS3 micro-animations.
-  * Live URL: https://rebienalddev.github.io/TechnoPhotobooth/
+  * Live URL: https://rebienalddev.github.io/BITS/
 
 6. Web-Based Ordering and Management System (2026):
 - Overview: Full-stack cafe ordering, barista kitchen fulfillment, and owner business management system built for specialty coffee shops.
