@@ -8,7 +8,7 @@
         }
         if (isLocal) {
             urls.push("http://localhost:10000/api/chat");
-            urls.push("https://rebkhei.vercel.app/api/chat");
+            urls.push("https://www.rebienald.me/api/chat");
         }
         return Array.from(new Set(urls));
     })();

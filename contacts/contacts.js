@@ -92,7 +92,7 @@ function getApiEndpoint() {
                 window.location.port === "5502" ||
                 window.location.port === "8080"));
     if (isStaticLiveServer) {
-        return "https://rebkhei.vercel.app/api/contact";
+        return "https://www.rebienald.me/api/contact";
     }
     return "/api/contact";
 }

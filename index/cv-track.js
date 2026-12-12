@@ -17,7 +17,7 @@ function sendCvAlert() {
             window.location.hostname !== "localhost" &&
             window.location.hostname !== "127.0.0.1"
                 ? "/api/cv-download"
-                : "https://rebkhei.vercel.app/api/cv-download";
+                : "https://www.rebienald.me/api/cv-download";
         var payload = JSON.stringify({
             timestamp: new Date().toISOString(),
             page: window.location.href,

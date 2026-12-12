@@ -4,4 +4,4 @@ Disallow: /Carpio*
 Disallow: /api/
 Allow: /
 
-Sitemap: https://rebkhei.vercel.app/sitemap.xml
+Sitemap: https://www.rebienald.me/sitemap.xml

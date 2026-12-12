@@ -163,7 +163,7 @@ module.exports = async function handler(req, res) {
     <div style="font-weight:bold;font-size:13px;margin-bottom:6px;color:#333333;">Message:</div>
     <div style="padding:12px;border:1px solid #e0e0e0;background-color:#fafafa;border-radius: 0;white-space:pre-wrap;font-size:13px;color:#111111;margin-bottom:16px;line-height:1.5;">${safeMessage}</div>
     <div style="font-size:12px;color:#666666;border-top:1px solid #eeeeee;padding-top:10px;">
-      Automated notification from rebkhei.vercel.app
+      Automated notification from www.rebienald.me
     </div>
   </div>
 </body>

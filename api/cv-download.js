@@ -125,7 +125,7 @@ module.exports = async function handler(req, res) {
     const city = req.headers["x-vercel-ip-city"] || "";
     const country = req.headers["x-vercel-ip-country"] || "";
     const region = req.headers["x-vercel-ip-country-region"] || "";
-    const referer = req.headers["referer"] || "https://rebkhei.vercel.app/";
+    const referer = req.headers["referer"] || "https://www.rebienald.me/";
     const locationStr = [city, region, country].filter(Boolean).join(", ") || "Location Unavailable";
     const formattedDate = new Date().toLocaleString("en-US", {
         timeZone: "Asia/Manila",
@@ -173,7 +173,7 @@ module.exports = async function handler(req, res) {
       </tr>
     </table>
     <div style="font-size:12px;color:#666666;border-top:1px solid #eeeeee;padding-top:10px;">
-      Automated notification from rebkhei.vercel.app
+      Automated notification from www.rebienald.me
     </div>
   </div>
 </body>
@@ -189,7 +189,7 @@ IP Address: ${clientIp}
 Referrer: ${referer}
 Device: ${userAgent}
 
-Automated notification from rebkhei.vercel.app`;
+Automated notification from www.rebienald.me`;
     const payload = JSON.stringify({
         from: senderEmail,
         to: [recipientEmail],

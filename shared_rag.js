@@ -6,7 +6,7 @@ Title: Full-Stack Web & Mobile Developer, Software Developer, IT Student
 Address: Evangelista St., Talaba IV, Bacoor, Cavite
 Email: rebkheicarpio@gmail.com
 Phone: 09628489009
-Portfolio: https://rebkhei.vercel.app/
+Portfolio: https://www.rebienald.me/
 GitHub: https://github.com/rebienalddev/Portfolio
 LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
 
@@ -112,7 +112,7 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * AI Orchestration: Multi-LLM failover engine (Google Gemini 3.6 Flash & Groq LLaMA/Qwen) with prompt injection protection and thinking-token sanitization.
   * Database & RAG: Supabase Cloud PostgreSQL with portfolio_documents and portfolio_projects tables, keyword-assisted multi-table retrieval, and pgvector schema compatibility.
   * Infrastructure & Hosting: Vercel serverless hosting paired with GitHub Actions automated CI/CD pipeline.
-  * Live URL: https://rebkhei.vercel.app/
+  * Live URL: https://www.rebienald.me/
 
 10. AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices (August 2026):
 - Overview: Offline-first PDF reading and study platform built to run on legacy, low-memory devices such as first-generation iPads (iOS 5, 256MB RAM).
@@ -498,7 +498,7 @@ async function getRAGContext(userQuery, history = []) {
             ]
                 .filter(Boolean)
                 .map((chunk) =>
-                    typeof chunk === "string" ? chunk.replaceAll("rebienald.vercel.app", "rebkhei.vercel.app") : chunk
+                    typeof chunk === "string" ? chunk.replaceAll("rebienald.vercel.app", "www.rebienald.me") : chunk
                 )
                 .filter((chunk) => !(typeof chunk === "string" && chunk.startsWith("[[GENERAL_BRAIN]]")))
                 .filter((chunk) => {
@@ -604,7 +604,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
    - Use bold text (**bold**) for key technologies, metrics, and achievements.
    - Use clean, short bullet points (- item) for scannability.
    - End with a quick 1-sentence prompt inviting them to explore a live demo or get in touch.
-   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://rebkhei.vercel.app/ | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
+   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://www.rebienald.me/ | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
    - NEVER output internal reasoning, <think> tags, or conversational fluff.
 
 Verified Portfolio Knowledge Base:
