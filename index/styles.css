@@ -5259,8 +5259,89 @@ section,
     letter-spacing: -0.01em;
 }
 
-.gh-stat-value-date {
-    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+.github-latest {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-top: 1.35rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.github-latest[hidden] {
+    display: none;
+}
+
+.gh-latest-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+.gh-latest-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.gh-latest-label {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-latest-message {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gh-latest-meta {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-latest-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.gh-latest-link:hover,
+.gh-latest-link:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    outline: none;
 }
 
 .gh-stat-meta {

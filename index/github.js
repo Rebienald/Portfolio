@@ -10,18 +10,23 @@
         repos: document.getElementById("ghRepos"),
         commits: document.getElementById("ghCommits"),
         contribs: document.getElementById("ghContribs"),
-        since: document.getElementById("ghSince"),
         status: document.getElementById("ghStatus"),
         heatmap: document.getElementById("ghHeatmap"),
         months: document.getElementById("ghMonths"),
         graph: document.querySelector(".github-graph"),
         graphRange: document.getElementById("ghGraphRange"),
         graphTotal: document.getElementById("ghGraphTotal"),
+        latest: document.getElementById("ghLatest"),
+        latestMessage: document.getElementById("ghLatestMessage"),
+        latestRepo: document.getElementById("ghLatestRepo"),
+        latestTime: document.getElementById("ghLatestTime"),
+        latestLink: document.getElementById("ghLatestLink"),
     };
 
     if (!els.panel) return;
 
     const nf = new Intl.NumberFormat("en-US");
+    const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ghHeaders = { Accept: "application/vnd.github+json" };
 
@@ -44,6 +49,33 @@
             year: "numeric",
             timeZone: "UTC",
         });
+    }
+
+    function formatAbsoluteTime(iso) {
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return "";
+        return date.toLocaleString("en-US", {
+            dateStyle: "medium",
+            timeStyle: "short",
+        });
+    }
+
+    function formatRelativeTime(iso) {
+        const then = new Date(iso).getTime();
+        if (!Number.isFinite(then)) return "";
+        const diff = then - Date.now();
+        const units = [
+            ["year", 31536000000],
+            ["month", 2592000000],
+            ["week", 604800000],
+            ["day", 86400000],
+            ["hour", 3600000],
+            ["minute", 60000],
+        ];
+        for (const [unit, ms] of units) {
+            if (Math.abs(diff) >= ms) return rtf.format(Math.round(diff / ms), unit);
+        }
+        return "just now";
     }
 
     function setStatus(message, isError) {
@@ -134,6 +166,42 @@
         }
     }
 
+    function renderLatestCommit(commit) {
+        if (!els.latest) return;
+        if (!commit || !commit.message) {
+            els.latest.hidden = true;
+            return;
+        }
+
+        els.latest.hidden = false;
+        if (els.latestMessage) {
+            els.latestMessage.textContent = commit.message;
+            els.latestMessage.title = commit.message;
+        }
+        if (els.latestRepo) {
+            const sha = commit.sha ? commit.sha.slice(0, 7) : null;
+            const ref = [commit.repo, sha].filter(Boolean).join(" \u00b7 ");
+            els.latestRepo.textContent = commit.date && ref ? `${ref} \u00b7` : ref;
+        }
+
+        if (els.latestTime) {
+            if (commit.date) {
+                els.latestTime.dateTime = commit.date;
+                const absolute = formatAbsoluteTime(commit.date);
+                els.latestTime.textContent = `${formatRelativeTime(commit.date)} \u00b7 ${absolute}`;
+                els.latestTime.title = absolute;
+            } else {
+                els.latestTime.textContent = "";
+                els.latestTime.removeAttribute("datetime");
+                els.latestTime.removeAttribute("title");
+            }
+        }
+
+        if (els.latestLink) {
+            els.latestLink.href = commit.url || `https://github.com/${USER}`;
+        }
+    }
+
     function render(data) {
         if (!data) return;
 
@@ -144,15 +212,7 @@
         countUp(els.commits, typeof data.commits === "number" ? data.commits : NaN);
         countUp(els.contribs, contributions ? contributions.total && contributions.total.lastYear : NaN);
 
-        if (els.since) {
-            if (user && user.created_at) {
-                els.since.textContent = formatMonthYear(user.created_at);
-                els.since.title = `GitHub member since ${formatLongDate(user.created_at.slice(0, 10))}`;
-            } else {
-                els.since.textContent = "\u2014";
-                els.since.removeAttribute("title");
-            }
-        }
+        renderLatestCommit(data.latestCommit);
 
         if (contributions && Array.isArray(contributions.contributions)) {
             renderHeatmap(contributions.contributions);
@@ -203,7 +263,10 @@
     async function fetchAll() {
         const [user, commits, contributions] = await Promise.allSettled([
             fetchJSON(`https://api.github.com/users/${USER}`, ghHeaders),
-            fetchJSON(`https://api.github.com/search/commits?q=author:${USER}&per_page=1`, ghHeaders),
+            fetchJSON(
+                `https://api.github.com/search/commits?q=author:${USER}&sort=committer-date&order=desc&per_page=1`,
+                ghHeaders,
+            ),
             fetchJSON(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`),
         ]);
 
@@ -211,9 +274,28 @@
             throw new Error("GitHub stats unavailable");
         }
 
+        let latestCommit = null;
+        if (commits.status === "fulfilled") {
+            const item = Array.isArray(commits.value.items) ? commits.value.items[0] : null;
+            const commitData = item && item.commit ? item.commit : null;
+            if (item && commitData) {
+                const rawMessage = String(commitData.message || "").split("\n")[0].trim();
+                latestCommit = rawMessage
+                    ? {
+                          message: rawMessage,
+                          date: (commitData.committer && commitData.committer.date) || (commitData.author && commitData.author.date) || null,
+                          url: item.html_url || null,
+                          repo: (item.repository && item.repository.full_name) || null,
+                          sha: item.sha || null,
+                      }
+                    : null;
+            }
+        }
+
         return {
             user: user.status === "fulfilled" ? user.value : null,
             commits: commits.status === "fulfilled" ? commits.value.total_count : null,
+            latestCommit,
             contributions: contributions.status === "fulfilled" ? contributions.value : null,
             partial: [user, commits, contributions].some((result) => result.status === "rejected"),
         };
