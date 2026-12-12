@@ -1,12 +1,24 @@
 const fs = require("fs");
 const https = require("https");
 
+const PORTFOLIO_URL = "https://rebienald.me";
+const PORTFOLIO_HOST = "rebienald.me";
+
+function normalizePortfolioLinks(text) {
+    let value = String(text || "");
+    value = value.replace(/https?:\/\/(?:www\.)?(?:rebkhei|rebienald)\.vercel\.app/gi, PORTFOLIO_URL);
+    value = value.replace(/\b(?:www\.)?(?:rebkhei|rebienald)\.vercel\.app\b/gi, PORTFOLIO_HOST);
+    value = value.replace(/https?:\/\/(?:www\.)?rebienald\.me/gi, PORTFOLIO_URL);
+    value = value.replace(/\b(?:www\.)?rebienald\.me\b/gi, PORTFOLIO_HOST);
+    return value;
+}
+
 const FALLBACK_KNOWLEDGE = `Name: Carpio Rebienald Khei
 Title: Full-Stack Web & Mobile Developer, Software Developer, IT Student
 Address: Evangelista St., Talaba IV, Bacoor, Cavite
 Email: rebkheicarpio@gmail.com
 Phone: 09628489009
-Portfolio: https://www.rebienald.me/
+Portfolio: https://rebienald.me/
 GitHub: https://github.com/rebienalddev/Portfolio
 LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
 
@@ -112,7 +124,7 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * AI Orchestration: Multi-LLM failover engine (Google Gemini 3.6 Flash & Groq LLaMA/Qwen) with prompt injection protection and thinking-token sanitization.
   * Database & RAG: Supabase Cloud PostgreSQL with portfolio_documents and portfolio_projects tables, keyword-assisted multi-table retrieval, and pgvector schema compatibility.
   * Infrastructure & Hosting: Vercel serverless hosting paired with GitHub Actions automated CI/CD pipeline.
-  * Live URL: https://www.rebienald.me/
+  * Live URL: https://rebienald.me/
 
 10. AI-Integrated Offline PDF Reader and Study Assistant for Low-Spec Devices (August 2026):
 - Overview: Offline-first PDF reading and study platform built to run on legacy, low-memory devices such as first-generation iPads (iOS 5, 256MB RAM).
@@ -213,7 +225,7 @@ function normalizeKnowledge(text) {
         normalized = normalized.replace(new RegExp(pattern, "gi"), indexName);
     }
     const matchCase = (match) => (match[0] === match[0].toUpperCase() ? "Developer" : "developer");
-    return normalized
+    const cleaned = normalized
         .replace(/\s*\([^)]*(?:Kaido|OpenWhisper|SamAI|Sam\s*AI|InfoWhiz|Info\s*Whiz|PortPing|Sentinel|Keep-Alive|PrintHub|Print\s*Portal|ClubHub|Club\s*Hub|Cup\s*Of\s*Story|cupofstory|Cup\s*Of\s*Coffee|cupofcoffee|TechnoBytes)[^)]*\)/gi, "")
         .replace(/\s*\(formerly[^)]*\)/gi, "")
         .replace(/\b7\s+testimonials?\b/gi, "6 testimonials")
@@ -223,6 +235,7 @@ function normalizeKnowledge(text) {
         .replace(/\bsoftware\s+engineers?\b/gi, matchCase)
         .replace(/\bengineers?\b/gi, matchCase)
         .replace(/\bengineering\b/gi, (match) => (match[0] === match[0].toUpperCase() ? "Development" : "development"));
+    return normalizePortfolioLinks(cleaned);
 }
 
 const STOPWORDS = new Set([
@@ -497,9 +510,7 @@ async function getRAGContext(userQuery, history = []) {
                 ...(Array.isArray(infoRes.data) ? infoRes.data.map((i) => i.content) : []),
             ]
                 .filter(Boolean)
-                .map((chunk) =>
-                    typeof chunk === "string" ? chunk.replaceAll("rebienald.vercel.app", "www.rebienald.me") : chunk
-                )
+                .map((chunk) => (typeof chunk === "string" ? normalizePortfolioLinks(chunk) : chunk))
                 .filter((chunk) => !(typeof chunk === "string" && chunk.startsWith("[[GENERAL_BRAIN]]")))
                 .filter((chunk) => {
                     if (chunk.includes("axionbytee.github.io/cupofstory") || chunk.includes("CUP OF STORY (2025)")) {
@@ -584,6 +595,7 @@ Use ONLY these exact project titles, verbatim:
 
 Never mention, repeat, or hint at any old nicknames or former project names. If the user mentions an old name, silently translate it to the exact project title above and reply without repeating the old name.
 Always say "6 peer testimonials", never 7.
+The ONLY portfolio link you may ever output is exactly https://rebienald.me. Never mention any other portfolio domain or variant, including rebkhei.vercel.app, rebienald.vercel.app, or any www/preview/production alias.
 
 RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
 1. SUMMARIZED YET IMPRESSIVE (NO WALLS OF TEXT):
@@ -604,7 +616,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
    - Use bold text (**bold**) for key technologies, metrics, and achievements.
    - Use clean, short bullet points (- item) for scannability.
    - End with a quick 1-sentence prompt inviting them to explore a live demo or get in touch.
-   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://www.rebienald.me/ | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
+   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://rebienald.me | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
    - NEVER output internal reasoning, <think> tags, or conversational fluff.
 
 Verified Portfolio Knowledge Base:
@@ -622,7 +634,7 @@ ${normalizeKnowledge(ragContext)}
               )
               .map((h) => ({
                   role: h.role === "model" ? "assistant" : h.role,
-                  content: String(h.content).slice(0, 500),
+                  content: normalizePortfolioLinks(String(h.content).slice(0, 500)),
               }))
               .slice(-6)
         : [];
@@ -736,5 +748,6 @@ module.exports = {
     getGeneralBrainMemory,
     getRAGContext,
     cleanResponse,
+    normalizePortfolioLinks,
     queryAI,
 };

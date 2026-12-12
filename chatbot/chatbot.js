@@ -298,6 +298,13 @@
             badge.style.display = "none";
         }
     }
+    function sanitizePortfolioLinks(text) {
+        return String(text || "")
+            .replace(/https?:\/\/(?:www\.)?(?:rebkhei|rebienald)\.vercel\.app/gi, "https://rebienald.me")
+            .replace(/\b(?:www\.)?(?:rebkhei|rebienald)\.vercel\.app\b/gi, "rebienald.me")
+            .replace(/https?:\/\/(?:www\.)?rebienald\.me/gi, "https://rebienald.me")
+            .replace(/\b(?:www\.)?rebienald\.me\b/gi, "rebienald.me");
+    }
     function appendMessage(sender, content) {
         const messagesArea = document.getElementById("chatMessages");
         if (!messagesArea) return;
@@ -308,7 +315,7 @@
         if (sender === "user") {
             bubbleDiv.textContent = sanitizeOutgoingAndIncomingText(content);
         } else {
-            bubbleDiv.innerHTML = parseMarkdown(content);
+            bubbleDiv.innerHTML = parseMarkdown(sanitizePortfolioLinks(content));
             playChatbotReplySound();
             showChatbotBadge();
         }
