@@ -98,7 +98,7 @@
             <a href="#about" class="logo">Reb.Dev</a>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#github">GitHub</a></li>
                 <li><a href="#work">Projects</a></li>
                 <li><a href="#expertise">Expertise</a></li>
                 <li><a href="#education">Education</a></li>
@@ -132,7 +132,7 @@
         <div class="mobile-menu" id="mobileMenu">
             <div class="close-menu" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></div>
             <a href="#about" onclick="toggleMobileMenu()">About</a>
-            <a href="#testimonials" onclick="toggleMobileMenu()">Testimonials</a>
+            <a href="#github" onclick="toggleMobileMenu()">GitHub</a>
             <a href="#work" onclick="toggleMobileMenu()">Projects</a>
             <a href="#expertise" onclick="toggleMobileMenu()">Expertise</a>
             <a href="#education" onclick="toggleMobileMenu()">Education</a>
@@ -317,128 +317,102 @@
             </div>
         </section>
 
-        <section id="testimonials" class="testimonials-section">
+        <section id="github" class="github-section">
             <div class="container">
-                <div class="section-header reveal" style="margin-bottom: 1rem">
-                    <h2 class="text-gradient">Peer Testimonials</h2>
+                <div class="section-header reveal github-section-header">
+                    <h2 class="text-gradient">GitHub Activity</h2>
+                    <p>
+                        Live numbers pulled straight from
+                        <a href="https://github.com/rebienalddev" target="_blank" rel="noopener noreferrer"
+                            >@rebienalddev</a
+                        >
+                        &mdash; repositories, commits, and contribution history, refreshed automatically.
+                    </p>
                 </div>
 
-                <div class="testimonials-grid reveal">
-                    <div class="testimonials-grid-group">
-                        <div class="testimonial-deck-card" data-index="0">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">C</div>
-                                <div class="testi-user-info">
-                                    <h4>Charles</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>
-                                    Reb is a highly skilled back-end developer, a reliable teammate, and a great friend.
-                                    He communicates clearly, takes initiative on projects like our Discord bot and
-                                    website, and always delivers quality work on time.
-                                </p>
+                <div class="github-panel reveal">
+                    <div class="github-panel-head">
+                        <div class="github-identity">
+                            <img
+                                class="github-avatar"
+                                src="https://github.com/rebienalddev.png?size=120"
+                                alt="GitHub avatar of rebienalddev"
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <div class="github-identity-text">
+                                <h3>rebienalddev</h3>
+                                <span class="github-handle">Rebienald Khei Carpio</span>
                             </div>
                         </div>
+                        <a
+                            class="github-profile-link"
+                            href="https://github.com/rebienalddev"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View Profile <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
 
-                        <div class="testimonial-deck-card" data-index="1">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">J</div>
-                                <div class="testi-user-info">
-                                    <h4>John</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>
-                                    Super smooth ng transaction and very easy to talk to. Maayos and mabilis yung
-                                    service, and very transparent from start to finish. Highly recommended!
-                                </p>
-                            </div>
+                    <div class="github-stats" id="githubStats">
+                        <div class="gh-stat">
+                            <span class="gh-stat-label">Repositories</span>
+                            <span class="gh-stat-value" id="ghRepos">&mdash;</span>
+                            <span class="gh-stat-meta"><i class="fas fa-book-bookmark"></i> public</span>
                         </div>
-
-                        <div class="testimonial-deck-card" data-index="2">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">N</div>
-                                <div class="testi-user-info">
-                                    <h4>Nuñez</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>Very efficient that makes me strive to be efficient as well.</p>
-                            </div>
+                        <div class="gh-stat">
+                            <span class="gh-stat-label">Total Commits</span>
+                            <span class="gh-stat-value" id="ghCommits">&mdash;</span>
+                            <span class="gh-stat-meta"><i class="fas fa-code-commit"></i> all time</span>
                         </div>
-
-                        <div class="testimonial-deck-card" data-index="3">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">J</div>
-                                <div class="testi-user-info">
-                                    <h4>Engr. Jay</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>Contributes majority of the ideas</p>
-                            </div>
+                        <div class="gh-stat">
+                            <span class="gh-stat-label">Contributions</span>
+                            <span class="gh-stat-value" id="ghContribs">&mdash;</span>
+                            <span class="gh-stat-meta"><i class="fas fa-fire"></i> last 12 months</span>
                         </div>
-
-                        <div class="testimonial-deck-card" data-index="4">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">N</div>
-                                <div class="testi-user-info">
-                                    <h4>Nicole</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>Very productive.</p>
-                            </div>
-                        </div>
-
-                        <div class="testimonial-deck-card" data-index="5">
-                            <div class="testi-card-header">
-                                <div class="testi-avatar">E</div>
-                                <div class="testi-user-info">
-                                    <h4>Erico</h4>
-                                </div>
-                                <div class="testi-rating-pill">
-                                    <i class="fas fa-star" style="color: #d4af37"></i>
-                                    <span>10/10</span>
-                                </div>
-                            </div>
-                            <div class="testi-card-body">
-                                <p>If there's a problem he will find a solution no matter what.</p>
-                            </div>
+                        <div class="gh-stat">
+                            <span class="gh-stat-label">Member Since</span>
+                            <span class="gh-stat-value gh-stat-value-date" id="ghSince">&mdash;</span>
+                            <span class="gh-stat-meta"><i class="fas fa-calendar-check"></i> on GitHub</span>
                         </div>
                     </div>
+
+                    <div class="github-graph is-empty">
+                        <div class="github-graph-head">
+                            <span class="github-graph-title" id="ghGraphRange">Contribution activity</span>
+                            <span class="github-graph-total" id="ghGraphTotal"></span>
+                        </div>
+                        <div class="github-heatmap-scroll">
+                            <div class="github-months" id="ghMonths" aria-hidden="true"></div>
+                            <div
+                                class="github-heatmap"
+                                id="ghHeatmap"
+                                role="img"
+                                aria-label="GitHub contribution heatmap for the last year"
+                            ></div>
+                        </div>
+                        <div class="github-heatmap-legend" aria-hidden="true">
+                            <span>Less</span>
+                            <i class="gh-cell level-0"></i>
+                            <i class="gh-cell level-1"></i>
+                            <i class="gh-cell level-2"></i>
+                            <i class="gh-cell level-3"></i>
+                            <i class="gh-cell level-4"></i>
+                            <span>More</span>
+                        </div>
+                    </div>
+
+                    <p class="github-status" id="ghStatus" hidden></p>
+                    <noscript>
+                        <p class="github-status is-error">
+                            Live stats need JavaScript. View the full profile at
+                            <a href="https://github.com/rebienalddev">github.com/rebienalddev</a>.
+                        </p>
+                    </noscript>
                 </div>
-                <p class="testimonials-note">
-                    These are testimonials from some of the people I have had the opportunity to work with. With my
-                    experience in the technical field, including serving as the Technical Head of STI College
-                    Bacoor, former Grade 12 Representative of TechnoBytes, a Computer Systems Servicing student in
-                    Grade 10, and a member of the Technical Committee in Grade 11, as well as currently serving as a
-                    First-Year BSIT Representative and Class Representative at CvSU Imus, I have gained experience
-                    in website development, mobile application development, Discord bot development, and programming
-                    using various languages. Through these experiences, I can confidently say that I am a reliable,
-                    capable, and dedicated person to work with.
-                </p>
             </div>
         </section>
 
@@ -1613,6 +1587,7 @@
             </button>
         </div>
 
+        <script src="index/github.js?v=20261212-1" defer></script>
         <script src="index/script.js?v=20261205-2" defer></script>
 
         <script src="chatbot/chatbot.js?v=20261205-3" defer></script>

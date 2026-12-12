@@ -76,7 +76,7 @@
         mouse.x = null;
         mouse.y = null;
     });
-    var gridSectionIds = ["testimonials", "work", "expertise"];
+    var gridSectionIds = ["github", "work", "expertise"];
     var currentBg = "constellation";
     function updateActiveBackground() {
         var midScreen = window.innerHeight * 0.5;

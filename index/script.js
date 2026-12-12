@@ -3458,9 +3458,9 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 3000,
         },
         {
-            selector: "#testimonials .testimonial-deck-card",
-            title: "Peer Testimonials",
-            text: "Real feedback from teammates and peers I have worked with. Scroll horizontally on mobile!",
+            selector: "#github .github-panel",
+            title: "GitHub Activity",
+            text: "Live repositories, commits, and contributions pulled straight from my GitHub profile.",
             duration: 3600,
         },
         {
