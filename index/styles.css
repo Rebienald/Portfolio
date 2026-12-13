@@ -3388,11 +3388,16 @@ body .text-gradient-accent {
     }
     body .service-icon,
     body .social-link,
-    body .timeline-dot,
-    body .tech-icon-wrapper {
+    body .timeline-dot {
         background: #060608 !important;
         color: #ffffff !important;
         border-color: #ffffff !important;
+        box-shadow: none !important;
+    }
+    body .tech-icon-wrapper {
+        background: transparent !important;
+        color: #ffffff !important;
+        border-color: transparent !important;
         box-shadow: none !important;
     }
     body .orbit-svg circle,
