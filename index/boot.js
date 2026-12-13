@@ -18,9 +18,9 @@
         { html: '<span class="ok">[ ok ]</span> <span>ready — welcome.</span>', pct: 100 }
     ];
 
-    var MIN_VISIBLE = 3000;
-    var MAX_VISIBLE = 4200;
-    var STEP_DELAY = 450;
+    var MIN_VISIBLE = 2000;
+    var MAX_VISIBLE = 3200;
+    var STEP_DELAY = 320;
     var startTime = performance.now();
     var finished = false;
     var stepsDone = false;
