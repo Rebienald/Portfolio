@@ -28,7 +28,7 @@ The site is a hand-built, dependency-light static front end with a small serverl
 | Layer | Technology |
 | --- | --- |
 | Front end | HTML5, CSS3, vanilla JavaScript |
-| Backend | Node.js (native `http`), Vercel serverless functions |
+| Backend | Vercel serverless functions (`api/`) |
 | AI | Groq + Google Gemini (OpenAI-compatible chat completions) |
 | Data | Supabase (REST) |
 | Email | Resend |
@@ -63,7 +63,6 @@ No front-end framework or build step — the HTML/CSS/JS is served as-is.
 │   ├── github.js             # GitHub stats proxy
 │   └── guestbook.js
 ├── shared_rag.js           # RAG retrieval, LLM orchestration, memory
-├── server.js               # Local dev / self-host server (static + API)
 ├── sitemap.xml
 ├── robots.txt
 ├── vercel.json
@@ -91,12 +90,10 @@ cp .env.example .env
 ### Run locally
 
 ```bash
-node server.js
+npm run dev
 ```
 
-Then open http://localhost:10000. The server serves static files and mounts the same handlers in `api/` for `/api/chat`, `/api/contact`, `/api/cv-download`, and `/api/guestbook`.
-
-> Tip: The chat client automatically targets `http://localhost:10000/api/chat` when running on localhost.
+That runs `vercel dev`, which serves the static site and the real handlers in `api/` (including `/api/github`). Install the [Vercel CLI](https://vercel.com/docs/cli) first if `vercel` is not on your PATH.
 
 ### Environment variables
 
@@ -109,7 +106,7 @@ Then open http://localhost:10000. The server serves static files and mounts the 
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable/anon key |
 | `GROQ_API_KEY` | Primary LLM provider |
 | `GEMINI_API_KEY` | Fallback LLM provider |
-| `PORT` | Local server port (defaults to `10000`) |
+| `GITHUB_TOKEN` or `GH_TOKEN` | Optional GitHub API auth for `/api/github` |
 
 ---
 
@@ -134,7 +131,7 @@ The site is deployed to **Vercel** using `vercel.json`:
 - PDFs are served with `X-Robots-Tag: noindex, nofollow`.
 - `/api/*` responses are excluded from indexing.
 
-For a self-hosted deployment, run `node server.js` behind a reverse proxy and set the environment variables above. The `Procfile`/`render.yaml` files are legacy and are not used by the Vercel deployment.
+Render config (`Procfile`, `render.yaml`) and the old `server.js` dev server are not part of this deployment. `server.js` reimplemented guestbook and chat, embedded a Supabase key, and could write to the live database, so local development uses `vercel dev` and the handlers in `api/` instead.
 
 ---
 
