@@ -17,7 +17,7 @@ The site is a hand-built, dependency-light static front end with a small serverl
 - **Guestbook** — ratings, messages, and likes backed by Supabase (`comments` table), validated and sanitized server-side.
 - **Contact form** — delivers messages by email through Resend with per-IP rate limiting.
 - **CV download alerts** — notifies the owner when the CV is downloaded (batched, rate-limited, fire-and-forget).
-- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit, cached for 6 hours.
+- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit, served through `/api/github` (edge-cached, optional `GITHUB_TOKEN` for higher limits) with a direct-API fallback.
 - **Dark techno aesthetic** — animated backgrounds, sound effects, theme handling, and reduced-motion support.
 - **SEO ready** — JSON-LD `Person` schema, Open Graph/Twitter tags, canonical URLs, `robots.txt`, and `sitemap.xml`.
 

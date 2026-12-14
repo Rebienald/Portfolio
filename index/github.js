@@ -2,8 +2,9 @@
     "use strict";
 
     const USER = "rebienalddev";
-    const CACHE_KEY = "reb-github-stats-v1";
-    const CACHE_TTL = 6 * 60 * 60 * 1000;
+    const CACHE_KEY = "reb-github-stats-v2";
+    const CACHE_TTL = 60 * 60 * 1000;
+    const PROXY_URL = "/api/github";
 
     const els = {
         panel: document.querySelector(".github-panel"),
@@ -229,7 +230,8 @@
             const raw = window.localStorage.getItem(CACHE_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            if (!parsed || !parsed.ts) return null;
+            if (!parsed || !parsed.ts || !parsed.data) return null;
+            if (Date.now() - parsed.ts > CACHE_TTL) return null;
             return parsed;
         } catch (error) {
             return null;
@@ -261,6 +263,21 @@
     }
 
     async function fetchAll() {
+        try {
+            const proxied = await fetchJSON(PROXY_URL);
+            if (proxied && (proxied.user || proxied.contributions || typeof proxied.commits === "number")) {
+                return {
+                    user: proxied.user || null,
+                    commits: typeof proxied.commits === "number" ? proxied.commits : null,
+                    latestCommit: proxied.latestCommit || null,
+                    contributions: proxied.contributions || null,
+                    partial: Boolean(proxied.partial),
+                };
+            }
+        } catch (error) {
+            /* proxy unavailable, fall back to direct GitHub API */
+        }
+
         const [user, commits, contributions] = await Promise.allSettled([
             fetchJSON(`https://api.github.com/users/${USER}`, ghHeaders),
             fetchJSON(
