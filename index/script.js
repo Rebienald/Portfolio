@@ -1081,7 +1081,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "Rebienald's flagship, double-award winning capstone platform built for STI College Bacoor SHS ICT. Combines 3 interactive game modes, real-time code evaluation, student learning telemetry, and an embedded AI chatbot tutor powered by Google Gemini.",
-        heroImage: "projectimages/infowhiz.png",
+        heroImage: "projectimages/infowhiz.webp",
+        heroWidth: 1920,
+        heroHeight: 1080,
         heroTags: [
             {
                 icon: "fas fa-trophy",
@@ -1229,7 +1231,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A full-stack, heading-aware RAG learning assistant engineered by Rebienald Carpio. Features dual-LLM failover (Gemini + Groq LLaMA-3), 4-tier PDF extraction with Tesseract OCR fallback, zero-latency SQLite caching, and a responsive study companion dashboard.",
-        heroImage: "projectimages/samai.png",
+        heroImage: "projectimages/samai.webp",
+        heroWidth: 1920,
+        heroHeight: 1080,
         heroTags: [
             {
                 icon: "fas fa-microchip",
@@ -1390,7 +1394,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A high-reliability automated keep-alive daemon built with Node.js and GitHub Actions. PortPing performs automated cron health-checks against Supabase PostgreSQL databases via PostgREST to prevent inactivity auto-pausing and ensure 100% uptime for portfolio data services.",
-        heroImage: "projectimages/NASIO.png",
+        heroImage: "projectimages/NASIO.webp",
+        heroWidth: 1899,
+        heroHeight: 1055,
         heroTags: [
             {
                 icon: "fas fa-bolt",
@@ -1528,7 +1534,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A full-stack campus printing management system designed to eliminate congested print shop queues. Features automated PDF structure analysis, GD pixel-sampling color detection, dynamic price computation, receipt generation, and real-time public queue tracking.",
-        heroImage: "projectimages/printportal.png",
+        heroImage: "projectimages/printportal.webp",
+        heroWidth: 1920,
+        heroHeight: 1080,
         heroTags: [
             {
                 icon: "fas fa-calculator",
@@ -1674,7 +1682,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A custom web photobooth system developed for the TechnoBytes organization during STI College Bacoor Foundation Week. Features real-time WebRTC camera capture, audio-synchronized countdown sequences, custom event frame compositing, and instant thermal strip photo printing.",
-        heroImage: "projectimages/bitsbooth.png",
+        heroImage: "projectimages/bitsbooth.webp",
+        heroWidth: 1889,
+        heroHeight: 945,
         heroTags: [
             {
                 icon: "fas fa-video",
@@ -1815,7 +1825,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A full-stack cafe ordering, kitchen fulfillment, and business management system engineered for specialty coffee houses. Features a customer self-ordering POS with live order tracking, a real-time barista kitchen display system (KDS) with drink preparation workflows and refund handling, and an owner administration dashboard with product catalog controls and sales analytics.",
-        heroImage: "projectimages/cupofstory.png",
+        heroImage: "projectimages/cupofstory.webp",
+        heroWidth: 1900,
+        heroHeight: 963,
         heroTags: [
             {
                 icon: "fas fa-coffee",
@@ -1949,7 +1961,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A comprehensive multi-organization administration platform built with PHP and MySQL. Streamlines campus extracurriculars with role-based dashboards for Admins, Students, and Parents, dedicated organization hubs, announcement feeds, event calendars, and membership moderation.",
-        heroImage: "projectimages/clubhub.png",
+        heroImage: "projectimages/clubhub.webp",
+        heroWidth: 1920,
+        heroHeight: 1080,
         heroTags: [
             {
                 icon: "fas fa-user-shield",
@@ -2083,7 +2097,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A high-performance minimalist desktop voice dictation and agent interface. Built with Python, GTK 3, and faster-whisper, Kaido integrates Kaido Brain for continuous context persistence, low-latency voice commanding, multi-request prompt batching, live screen capture via FreeDesktop ScreenCast portal, real-time LLM token monitoring, and seamless execution dispatch to AI agents and Linux terminals.",
-        heroImage: "projectimages/kaido.png",
+        heroImage: "projectimages/kaido.webp",
+        heroWidth: 1920,
+        heroHeight: 1200,
         heroTags: [
             {
                 icon: "fas fa-brain",
@@ -2245,7 +2261,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "An offline-first PDF reading and study platform that runs on legacy, low-memory devices. It pairs optimized document rendering with Gemini-powered quiz generation and document Q&A, SQLite library management, and Supabase synchronization.",
-        heroImage: "projectimages/ipadPDF.png",
+        heroImage: "projectimages/ipadPDF.webp",
+        heroWidth: 1900,
+        heroHeight: 954,
         heroTags: [
             {
                 icon: "fas fa-tablet-alt",
@@ -2341,7 +2359,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "A fully local, document-aware conversational AI web platform with a graphical chat interface. It connects to locally hosted Ollama models, streams responses in real time, ingests PDFs and code files, and persists multi-session history in SQLite — all without sending data to the cloud.",
-        heroImage: "projectimages/localAI.png",
+        heroImage: "projectimages/localAI.webp",
+        heroWidth: 1920,
+        heroHeight: 1200,
         heroTags: [
             {
                 icon: "fas fa-bolt",
@@ -2439,7 +2459,9 @@ const PROJECT_MODAL_DATA = {
         ],
         subtitle:
             "An automated Discord membership verification and subscription enforcement bot for Nas.io communities. It connects Nas.io billing events to Discord through Zapier webhooks, persists subscriber-to-Discord mappings in MongoDB, and automatically grants or revokes server access.",
-        heroImage: "projectimages/NASIOIMG.png",
+        heroImage: "projectimages/NASIOIMG.webp",
+        heroWidth: 1635,
+        heroHeight: 1030,
         heroTags: [
             {
                 icon: "fas fa-bolt",
@@ -2585,7 +2607,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${
                                 data.heroImage
                                     ? `<div class="proj-min-hero">
-                                <img src="${data.heroImage}" alt="${data.title} Interface" class="proj-min-hero-img">
+                                <img src="${data.heroImage}" alt="${data.title} Interface" class="proj-min-hero-img" width="${data.heroWidth || 1600}" height="${data.heroHeight || 900}" loading="lazy">
                             </div>`
                                     : ""
                             }
