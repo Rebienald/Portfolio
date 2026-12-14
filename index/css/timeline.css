@@ -1,0 +1,306 @@
+.timeline-tree-section {
+    position: relative;
+    background: var(--bg-base) !important;
+    padding: 3rem 0 3rem;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+}
+.timeline-tree-container {
+    width: 94% !important;
+    max-width: 1380px !important;
+    margin: 0 auto;
+    position: relative;
+}
+.timeline-tree-wrapper {
+    margin-top: 3.5rem;
+    position: relative;
+    width: 100%;
+}
+.timeline-tree-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 1rem 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.timeline-tree-scroll::-webkit-scrollbar {
+    display: none;
+}
+.timeline-tree-board {
+    position: relative;
+    width: 100%;
+    min-width: 1080px;
+    display: grid;
+    grid-template-columns: 1fr 1.65fr 1fr;
+    gap: 2.5rem;
+}
+.tree-stage {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.stage-rail-header {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.stage-year {
+    font-family: var(--font-mono, monospace);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.65rem;
+    letter-spacing: 0.05em;
+}
+.stage-year.highlight,
+.stage-year.current {
+    color: #ffffff;
+}
+.stage-track {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 16px;
+}
+.stage-dot {
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 0;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+    z-index: 2;
+}
+.stage-dot.highlight,
+.stage-dot.current {
+    background: #ffffff;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.85);
+}
+.stage-rail-line {
+    flex: 1;
+    height: 2px;
+    background: #ffffff;
+}
+.stage-1 .stage-rail-line,
+.stage-2 .stage-rail-line {
+    margin-right: -2.5rem;
+}
+.stage-rail-arrow {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    color: #ffffff;
+}
+.stage-rail-arrow .stage-rail-line {
+    width: 80px;
+    flex: none;
+}
+.stage-rail-arrow i {
+    font-size: 0.9rem;
+    margin-left: -2px;
+    color: #ffffff;
+}
+
+.stage-body {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.stage-spine-drop {
+    width: 2px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.4);
+    margin-left: 6px;
+}
+.tree-inst-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-left: 6px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 0.5rem;
+}
+.tree-inst-name {
+    font-family: var(--font-heading, sans-serif);
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+.tree-inst-track {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.4;
+}
+.tree-inst-epoch {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 0.15rem;
+}
+.tree-inst-epoch.current {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.tree-trunk-line {
+    width: 2px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    margin-left: 6px;
+}
+
+.tree-branches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-left: 6px;
+    position: relative;
+}
+.tree-branch-row {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    padding: 0.35rem 0 0.35rem 24px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.tree-branch-row:hover {
+    transform: translateX(4px);
+}
+
+.tree-branch-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.tree-branch-row.last-row::before {
+    bottom: auto;
+    height: 12px;
+}
+
+.tree-branch-row::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 14px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+}
+.tree-branch-row:hover::before,
+.tree-branch-row:hover::after {
+    background: #ffffff;
+}
+.tree-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+.branch-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.35;
+    transition: color 0.15s ease;
+}
+.tree-branch-row:hover .branch-name {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+.branch-sub {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.3;
+}
+.timeline {
+    border-left: 2px solid rgba(255, 255, 255, 0.6);
+    margin-left: 1rem;
+    padding-left: 2.5rem;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+}
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+.timeline-dot {
+    position: absolute;
+    left: -2.9rem;
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    background: var(--bg-base);
+    border: 3px solid var(--accent);
+    border-radius: 0;
+    transition: 0.3s;
+    box-shadow: var(--neo-extruded-sm);
+}
+.timeline-item:hover .timeline-dot {
+    box-shadow:
+        var(--neo-inset),
+        0 0 15px var(--accent-glow);
+}
+.timeline-date {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    display: block;
+    text-transform: uppercase;
+}
+.timeline-title {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+.timeline-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.certs-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+    display: flex;
+    padding: 1rem 0;
+    position: relative;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+#certifications .certs-marquee + .certs-marquee {
+    margin-top: 0.25rem !important;
+}
+.certs-marquee::-webkit-scrollbar {
+    display: none;
+}
+.certs-marquee-track {
+    display: flex;
+    width: max-content;
+}
+.certs-marquee-group {
+    display: flex;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+    flex-shrink: 0;
+}

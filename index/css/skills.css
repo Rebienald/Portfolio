@@ -1,0 +1,133 @@
+.skill-logo-btn {
+    width: 82px;
+    height: 82px;
+    aspect-ratio: 1 / 1;
+    border-radius: 0 !important;
+    background: #0d0e12 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+    top: 0;
+    padding: 0 !important;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.skill-logo-btn:hover {
+    background: #14151c !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    transform: translateY(-2px);
+    box-shadow: none !important;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.9));
+}
+.skill-logo-btn i {
+    font-size: 2.75rem !important;
+    transition: transform 0.15s ease;
+}
+.skill-logo-btn i.devicon-github-original,
+.skill-logo-btn i.devicon-github-plain {
+    color: #f8fafc !important;
+}
+.skill-logo-btn svg {
+    width: 44px !important;
+    height: 44px !important;
+    transition: transform 0.15s ease;
+}
+.skill-logo-btn:hover i,
+.skill-logo-btn:hover svg {
+    transform: scale(1.15);
+}
+.floating-controls {
+    position: fixed;
+    bottom: 2rem;
+    left: calc(var(--nav-width) + 2rem);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+.floating-btn,
+.snap-toggle-btn,
+.mute-toggle-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    background: linear-gradient(180deg, #1d1e28 0%, #111218 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    outline: none;
+    padding: 0;
+}
+.floating-btn:hover,
+.snap-toggle-btn:hover,
+.mute-toggle-btn:hover {
+    border-color: #ffffff;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+.floating-btn:active,
+.snap-toggle-btn:active,
+.mute-toggle-btn:active {
+    transform: translateY(1px) scale(0.96);
+}
+.snap-toggle-btn.snap-off {
+    background: linear-gradient(180deg, #14151b 0%, #0a0b0f 100%);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+    color: #8a8d9b;
+}
+.mute-toggle-btn.muted {
+    background: linear-gradient(180deg, #221417 0%, #150b0e 100%);
+    border-color: rgba(248, 113, 113, 0.45);
+    border-bottom-color: rgba(248, 113, 113, 0.65);
+    color: #f87171;
+}
+.mute-toggle-btn.muted:hover {
+    border-color: #f87171;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(248, 113, 113, 0.35);
+    color: #f87171;
+}
+@media (max-width: 768px) {
+    .snap-toggle-btn {
+        display: none !important;
+    }
+    .floating-controls {
+        bottom: 1.25rem;
+        left: 1.25rem;
+    }
+    .mute-toggle-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 0.85rem;
+    }
+    html {
+        scroll-snap-type: none !important;
+    }
+    section,
+    .contact-section {
+        scroll-snap-align: none !important;
+    }
+}
+

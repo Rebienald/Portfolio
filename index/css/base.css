@@ -1,0 +1,185 @@
+:root {
+    --font-main: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-base: #060608;
+    --bg-elevated: #0d0e12;
+    --bg-card: #121319;
+    --bg-card-hover: #181922;
+    --accent: #ffffff;
+    --accent-glow: rgba(255, 255, 255, 0.25);
+    --accent-hover: #ffffff;
+    --gold-dark: #ffffff;
+    --gold-bright: #ffffff;
+    --gold-gradient: linear-gradient(135deg, #ffffff 0%, #e2e8f0 50%, #cbd5e1 100%);
+    --gold-border: rgba(255, 255, 255, 0.2);
+    --gold-border-hover: rgba(255, 255, 255, 0.6);
+    --text-primary: #ffffff;
+    --text-secondary: #ffffff;
+    --text-tertiary: #ffffff;
+    --glass-bg: rgba(13, 14, 18, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-luxury: 0 10px 30px -10px rgba(0, 0, 0, 0.9);
+    --shadow-luxury-hover: 0 20px 40px -12px rgba(0, 0, 0, 0.95);
+    --nav-width: 250px;
+}
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    -khtml-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+p,
+.hero-desc,
+.section-header p,
+.service-card p,
+.glass-card p,
+.project-content p,
+.sphere-hud-sub,
+.tech-hud-desc,
+.cyber-projection-subtitle,
+footer p {
+    text-align: justify !important;
+    text-justify: inter-word !important;
+}
+img,
+a,
+button,
+.project-card,
+.glass-card,
+.projects-marquee,
+.certs-marquee,
+.timeline-item,
+.card {
+    -webkit-user-drag: none !important;
+    -khtml-user-drag: none !important;
+    -moz-user-drag: none !important;
+    -o-user-drag: none !important;
+    user-drag: none !important;
+}
+input,
+textarea {
+    -webkit-user-select: auto !important;
+    -moz-user-select: auto !important;
+    -ms-user-select: auto !important;
+    user-select: auto !important;
+}
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #060608;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+html {
+    scroll-behavior: smooth;
+    background: var(--bg-base);
+    overflow-y: scroll;
+}
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+section,
+.contact-section {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 3rem 0;
+    position: relative;
+}
+body {
+    background-color: var(--bg-base);
+    color: var(--text-secondary);
+    font-family:
+        "Plus Jakarta Sans",
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-left: var(--nav-width);
+}
+p {
+    text-align: left;
+}
+a {
+    text-decoration: none !important;
+}
+.ambient-glow,
+.ambient-glow-2,
+.ambient-glow-3,
+.moving-orange-blob {
+    display: none !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.text-gradient {
+    color: #ffffff;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+}
+.text-gradient-accent {
+    color: #ffffff;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: var(--nav-width);
+    height: 100vh;
+    padding: 2.25rem 1.5rem;
+    background: rgba(6, 6, 8, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 1.75rem;
+    transition: all 0.3s ease;
+}

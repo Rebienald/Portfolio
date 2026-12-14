@@ -17,7 +17,7 @@ The site is a hand-built, dependency-light static front end with a small serverl
 - **Guestbook** — ratings, messages, and likes backed by Supabase (`comments` table), validated and sanitized server-side.
 - **Contact form** — delivers messages by email through Resend with per-IP rate limiting.
 - **CV download alerts** — notifies the owner when the CV is downloaded (batched, rate-limited, fire-and-forget).
-- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit, cached for 6 hours.
+- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit. The page calls `/api/github` first (5-minute server cache, stale responses kept on failure) and falls back to GitHub directly. The browser cache lasts 1 hour.
 - **Dark techno aesthetic** — animated backgrounds, sound effects, theme handling, and reduced-motion support.
 - **SEO ready** — JSON-LD `Person` schema, Open Graph/Twitter tags, canonical URLs, `robots.txt`, and `sitemap.xml`.
 
@@ -28,7 +28,7 @@ The site is a hand-built, dependency-light static front end with a small serverl
 | Layer | Technology |
 | --- | --- |
 | Front end | HTML5, CSS3, vanilla JavaScript |
-| Backend | Node.js (native `http`), Vercel serverless functions |
+| Backend | Vercel serverless functions (`api/`) |
 | AI | Groq + Google Gemini (OpenAI-compatible chat completions) |
 | Data | Supabase (REST) |
 | Email | Resend |
@@ -48,10 +48,10 @@ No front-end framework or build step — the HTML/CSS/JS is served as-is.
 ├── contacts/
 │   └── contact.html        # Contact page
 ├── index/                  # Styles + scripts for the main page
-│   ├── styles.css
+│   ├── css/                # Feature stylesheets (loaded in order, no build)
 │   ├── theme.css
-│   ├── script.js
 │   ├── github.js           # Live GitHub stats
+│   ├── nav.js, reveal.js, projects.js, guestbook.js, …
 │   ├── cv-track.js         # CV download tracking
 │   └── backgrounds.js
 ├── contacts/               # Contact page styles + logic
@@ -60,9 +60,9 @@ No front-end framework or build step — the HTML/CSS/JS is served as-is.
 │   ├── chat.js
 │   ├── contact.js
 │   ├── cv-download.js
+│   ├── github.js             # GitHub stats proxy
 │   └── guestbook.js
 ├── shared_rag.js           # RAG retrieval, LLM orchestration, memory
-├── server.js               # Local dev / self-host server (static + API)
 ├── sitemap.xml
 ├── robots.txt
 ├── vercel.json
@@ -90,12 +90,10 @@ cp .env.example .env
 ### Run locally
 
 ```bash
-node server.js
+npm run dev
 ```
 
-Then open http://localhost:10000. The server serves static files and mounts the same handlers in `api/` for `/api/chat`, `/api/contact`, `/api/cv-download`, and `/api/guestbook`.
-
-> Tip: The chat client automatically targets `http://localhost:10000/api/chat` when running on localhost.
+That runs `vercel dev`, which serves the static site and the real handlers in `api/` (including `/api/github`). Install the [Vercel CLI](https://vercel.com/docs/cli) first if `vercel` is not on your PATH.
 
 ### Environment variables
 
@@ -108,7 +106,13 @@ Then open http://localhost:10000. The server serves static files and mounts the 
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable/anon key |
 | `GROQ_API_KEY` | Primary LLM provider |
 | `GEMINI_API_KEY` | Fallback LLM provider |
-| `PORT` | Local server port (defaults to `10000`) |
+| `GITHUB_TOKEN` or `GH_TOKEN` | Optional GitHub API auth for `/api/github` |
+| `ALLOWED_ORIGINS` | Extra browser origins allowed to call the write APIs, comma-separated |
+| `CV_FILENAME` | CV file name used in download alerts |
+| `GROQ_MODELS` / `GEMINI_MODELS` | Comma-separated model fallback lists |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used for guestbook likes after RLS |
+
+Every name is listed in `.env.example` (names only). Do not commit `.env`.
 
 ---
 
@@ -116,6 +120,7 @@ Then open http://localhost:10000. The server serves static files and mounts the 
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
+| `GET` | `/api/github` | GitHub user, commit count, and contribution heatmap for `rebienalddev` |
 | `POST` | `/api/chat` | RAG chat: accepts `{ message, history, session_id }` |
 | `POST` | `/api/contact` | Contact form submission (email via Resend) |
 | `GET` / `POST` | `/api/guestbook` | Read or create guestbook entries; also handles likes |
@@ -132,7 +137,7 @@ The site is deployed to **Vercel** using `vercel.json`:
 - PDFs are served with `X-Robots-Tag: noindex, nofollow`.
 - `/api/*` responses are excluded from indexing.
 
-For a self-hosted deployment, run `node server.js` behind a reverse proxy and set the environment variables above. The `Procfile`/`render.yaml` files are legacy and are not used by the Vercel deployment.
+Render config (`Procfile`, `render.yaml`) and the old `server.js` dev server are not part of this deployment. `server.js` reimplemented guestbook and chat, embedded a Supabase key, and could write to the live database, so local development uses `vercel dev` and the handlers in `api/` instead.
 
 ---
 
@@ -144,6 +149,14 @@ For a self-hosted deployment, run `node server.js` behind a reverse proxy and se
 - Structured data declares the site as a `schema.org/Person` with GitHub and LinkedIn profiles.
 
 ---
+
+## Contributing
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `refactor:`, `test:`, `ci:`, `docs:`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```bash
+npm test
+```
 
 ## Contact
 

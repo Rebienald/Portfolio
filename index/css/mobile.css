@@ -1,0 +1,252 @@
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(6, 6, 8, 0.96);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.35s;
+    transform: translateY(-12px) scale(0.98);
+    gap: 1.25rem;
+    padding: 2rem;
+}
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(0) scale(1);
+}
+.mobile-menu-divider {
+    width: 90%;
+    max-width: 330px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 0.5rem 0;
+}
+.mobile-menu a {
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 1.05rem 1.6rem;
+    width: 90%;
+    max-width: 330px;
+    text-align: left;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.02em;
+}
+.mobile-menu a::after {
+    content: "↗";
+    font-size: 1rem;
+    opacity: 0.7;
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+.mobile-menu a:hover,
+.mobile-menu a:active {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(255, 255, 255, 0.1);
+}
+.mobile-menu a:hover::after,
+.mobile-menu a:active::after {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+.mobile-menu .close-menu {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.75rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.mobile-menu .close-menu:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffffff;
+}
+
+.intro-splash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.8s ease;
+}
+.intro-splash-overlay.fade-out {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+.handwriting-splash-box {
+    width: 90%;
+    max-width: 850px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.loading-name {
+    display: inline-block;
+    white-space: nowrap;
+    border-right: 0.12em solid var(--accent);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 5vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    line-height: 1.25;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+    animation: blinkCursor 0.7s step-end infinite;
+}
+@keyframes blinkCursor {
+    50% {
+        border-color: transparent;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .loading-name {
+        animation: none;
+    }
+    .intro-splash-overlay {
+        transition-duration: 0.2s;
+    }
+}
+
+:root {
+    --accent: #ffffff;
+    --accent-hover: #ffffff;
+    --accent-glow: rgba(255, 255, 255, 0.18);
+    --gold-dark: #ffffff;
+    --gold-bright: #ffffff;
+    --gold-border: rgba(255, 255, 255, 0.28);
+    --gold-border-hover: rgba(255, 255, 255, 0.7);
+    --text-primary: #ffffff;
+    --text-secondary: #ffffff;
+    --text-tertiary: #ffffff;
+    --glass-border: rgba(255, 255, 255, 0.25);
+}
+body,
+body p,
+body a,
+body li,
+body button,
+body span,
+body .logo,
+body .nav-links a,
+body .nav-cta,
+body .verse-ref,
+body .section-eyebrow {
+    color: #ffffff !important;
+}
+body .glass-card,
+body .cert-card,
+body .project-card,
+body nav,
+body .skill-logo-btn,
+body .btn-primary,
+body .btn-secondary,
+body .social-link,
+body .snap-toggle-btn,
+body .mute-toggle-btn,
+body .floating-btn {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+}
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body .section-header h2,
+body .text-gradient,
+body .text-gradient-accent {
+    color: #ffffff !important;
+}
+@media (max-width: 768px) {
+    body .glass-card,
+    body .project-card,
+    body .cert-card,
+    body .timeline-item,
+    body .puzzle-hud-panel {
+        background: #060608 !important;
+        border-color: #ffffff !important;
+        box-shadow: none !important;
+    }
+    body .skill-logo-btn,
+    body .skill-logo-btn:hover,
+    body .skill-logo-btn:active,
+    body .skill-logo-btn.active-btn {
+        border-radius: 0 !important;
+        border-color: rgba(255, 255, 255, 0.2) !important;
+        background: #0d0e12 !important;
+        box-shadow: none !important;
+    }
+    body .service-icon,
+    body .social-link,
+    body .timeline-dot {
+        background: #060608 !important;
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+        box-shadow: none !important;
+    }
+    body .tech-icon-wrapper {
+        background: transparent !important;
+        color: #ffffff !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+    body .orbit-svg circle,
+    body .timeline-dot {
+        stroke: rgba(255, 255, 255, 0.45) !important;
+        border-color: #ffffff !important;
+    }
+}
+

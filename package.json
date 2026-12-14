@@ -2,7 +2,14 @@
   "name": "rebkhei",
   "version": "1.0.0",
   "description": "Portfolio Website with AI Chatbot",
-  "main": "index.html"
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
 
 

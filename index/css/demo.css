@@ -1,0 +1,70 @@
+/* Guided Portfolio Demo */
+.demo-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ff7a18;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 18px rgba(255, 122, 24, 0.85);
+    pointer-events: none;
+    z-index: 100001;
+    transform: translate(-50%, -50%);
+    transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+}
+
+.demo-cursor.no-glide {
+    transition: transform 0.2s ease;
+}
+
+.demo-cursor.clicking {
+    transform: translate(-50%, -50%) scale(0.75);
+}
+
+.demo-tooltip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    max-width: 280px;
+    background: rgba(18, 18, 26, 0.96);
+    border: 1px solid #ff7a18;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+    z-index: 99999;
+    transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.demo-tooltip.no-glide {
+    transition: opacity 0.25s ease;
+}
+
+.demo-tooltip-title {
+    color: #ff7a18;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.demo-stop-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100000;
+    background: #ff7a18;
+    color: #ffffff;
+    border: none;
+    padding: 0.65rem 1.1rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
