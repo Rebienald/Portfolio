@@ -2,8 +2,9 @@
     "use strict";
 
     const USER = "rebienalddev";
-    const CACHE_KEY = "reb-github-stats-v1";
-    const CACHE_TTL = 6 * 60 * 60 * 1000;
+    const PROXY_URL = "/api/github";
+    const CACHE_KEY = "reb-github-stats-v2";
+    const CACHE_TTL = 60 * 60 * 1000;
 
     const els = {
         panel: document.querySelector(".github-panel"),
@@ -229,7 +230,8 @@
             const raw = window.localStorage.getItem(CACHE_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw);
-            if (!parsed || !parsed.ts) return null;
+            if (!parsed || !parsed.data || typeof parsed.ts !== "number") return null;
+            if (Date.now() - parsed.ts > CACHE_TTL) return null;
             return parsed;
         } catch (error) {
             return null;
@@ -310,7 +312,12 @@
         }
 
         try {
-            const data = await fetchAll();
+            let data;
+            try {
+                data = await fetchJSON(PROXY_URL);
+            } catch (proxyError) {
+                data = await fetchAll();
+            }
             render(data);
             writeCache(data);
             setStatus(

@@ -17,7 +17,7 @@ The site is a hand-built, dependency-light static front end with a small serverl
 - **Guestbook** — ratings, messages, and likes backed by Supabase (`comments` table), validated and sanitized server-side.
 - **Contact form** — delivers messages by email through Resend with per-IP rate limiting.
 - **CV download alerts** — notifies the owner when the CV is downloaded (batched, rate-limited, fire-and-forget).
-- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit, cached for 6 hours.
+- **Live GitHub panel** — repositories, commits, contributions heatmap, and latest commit. The page calls `/api/github` first (5-minute server cache, stale responses kept on failure) and falls back to GitHub directly. The browser cache lasts 1 hour.
 - **Dark techno aesthetic** — animated backgrounds, sound effects, theme handling, and reduced-motion support.
 - **SEO ready** — JSON-LD `Person` schema, Open Graph/Twitter tags, canonical URLs, `robots.txt`, and `sitemap.xml`.
 
@@ -60,6 +60,7 @@ No front-end framework or build step — the HTML/CSS/JS is served as-is.
 │   ├── chat.js
 │   ├── contact.js
 │   ├── cv-download.js
+│   ├── github.js             # GitHub stats proxy
 │   └── guestbook.js
 ├── shared_rag.js           # RAG retrieval, LLM orchestration, memory
 ├── server.js               # Local dev / self-host server (static + API)
@@ -116,6 +117,7 @@ Then open http://localhost:10000. The server serves static files and mounts the 
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
+| `GET` | `/api/github` | GitHub user, commit count, and contribution heatmap for `rebienalddev` |
 | `POST` | `/api/chat` | RAG chat: accepts `{ message, history, session_id }` |
 | `POST` | `/api/contact` | Contact form submission (email via Resend) |
 | `GET` / `POST` | `/api/guestbook` | Read or create guestbook entries; also handles likes |
