@@ -149,7 +149,7 @@ module.exports = async function handler(req, res) {
     <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;">
       <tr>
         <td style="padding:8px 10px;border:1px solid #e0e0e0;background-color:#f8f9fa;font-weight:bold;width:120px;color:#333333;">File</td>
-        <td style="padding:8px 10px;border:1px solid #e0e0e0;color:#111111;">Carpio Rebienald2.pdf (CV.pdf)</td>
+        <td style="padding:8px 10px;border:1px solid #e0e0e0;color:#111111;">Rebienald-Carpio-CV.pdf</td>
       </tr>
       <tr>
         <td style="padding:8px 10px;border:1px solid #e0e0e0;background-color:#f8f9fa;font-weight:bold;color:#333333;">Date &amp; Time</td>
@@ -182,7 +182,7 @@ module.exports = async function handler(req, res) {
 
 A visitor downloaded your CV from your portfolio.
 
-File: Carpio Rebienald2.pdf (CV.pdf)
+File: Rebienald-Carpio-CV.pdf
 Date & Time: ${formattedDate} (Manila Time)
 Location: ${locationStr}
 IP Address: ${clientIp}
@@ -193,7 +193,7 @@ Automated notification from www.rebienald.me`;
     const payload = JSON.stringify({
         from: senderEmail,
         to: [recipientEmail],
-        subject: `CV Download Notification - Carpio Rebienald2.pdf`,
+        subject: `CV Download Notification - Rebienald-Carpio-CV.pdf`,
         html: htmlContent,
         text: textContent,
         headers: {

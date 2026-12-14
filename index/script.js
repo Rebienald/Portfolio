@@ -3350,7 +3350,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "click",
         function (e) {
             const target = e.target.closest(
-                'a[download="CV.pdf"], #downloadCvBtn, a[href*="Carpio Rebienald"], a[href$=".pdf"]'
+                'a[download="CV.pdf"], #downloadCvBtn, a[href*="Rebienald-Carpio"], a[href$=".pdf"]'
             );
             if (target) {
                 sendCvAlert("document_capture");
