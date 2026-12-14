@@ -1,0 +1,49 @@
+# Rebienald Khei Carpio — Portfolio
+
+Personal portfolio for **Rebienald Khei Carpio** (package name `rebkhei`). Live site: https://www.rebienald.me
+
+It is a hand-built static site (HTML, CSS, and vanilla JavaScript) with a small Node.js backend. `package.json` lists no dependencies and no scripts, so there is no install or build step.
+
+## Main features
+
+- **Portfolio page** (`index.html`) — about, selected projects, technical expertise, education, certifications, and a contact page (`contacts/contact.html`).
+- **GitHub activity** — repo, commit, and contribution stats. The page calls `/api/github` and falls back to the public GitHub API.
+- **AI assistant** — chat widget (`chatbot/`) and a dedicated page (`ai.html`). `shared_rag.js` retrieves portfolio knowledge and queries Groq, then Google Gemini if Groq is unavailable.
+- **Guestbook** — ratings, messages, and likes. Entries go to Supabase, with a local `data/guestbook.json` fallback.
+- **Contact form** — sends email through Resend, with rate limiting (`api/contact.js`).
+- **CV download notice** — rate-limited email alert when the CV is downloaded (`api/cv-download.js`).
+- **SEO files** — `robots.txt`, `sitemap.xml`, and JSON-LD on the home page.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Front end | HTML, CSS, vanilla JavaScript |
+| Local server | Node.js `http` (`server.js`) |
+| Hosted API | Vercel serverless functions in `api/` (`vercel.json`) |
+| AI | Groq and Google Gemini |
+| Data | Supabase REST |
+| Email | Resend |
+
+`vercel.json` is the hosting config in use. `Procfile` points at `python3 server.py`, which is not in this repo, and `render.yaml` expects npm scripts that `package.json` does not define.
+
+## Run locally
+
+```bash
+node server.js
+```
+
+Open http://localhost:10000. Set `PORT` to use another port. The process serves static files and handles `POST /api/chat`, `POST /api/contact`, `POST /api/cv-download`, and guestbook read/write/like routes. If a `.env` file is present, `server.js` loads it.
+
+These variables are optional. Without them, chat, email, and the Supabase guestbook do not run, and the GitHub panel uses the public API:
+
+| Variable | Used for |
+| --- | --- |
+| `GROQ_API_KEY` | Primary chat model |
+| `GEMINI_API_KEY` | Fallback chat model |
+| `NEXT_PUBLIC_SUPABASE_URL` | RAG memory and guestbook |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase access |
+| `RESEND_API_KEY` | Contact and CV emails |
+| `CONTACT_EMAIL` | Inbox for those emails |
+| `RESEND_FROM` | Sender address |
+| `GITHUB_TOKEN` or `GH_TOKEN` | Higher GitHub API limits on `/api/github` |
