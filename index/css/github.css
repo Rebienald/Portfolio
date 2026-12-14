@@ -1,0 +1,489 @@
+/* ============================================================
+   GitHub Activity
+   ============================================================ */
+.github-section {
+    padding: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.github-section-header .section-eyebrow {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.github-section-header p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: 620px;
+}
+
+.github-section-header p a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.github-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, rgba(24, 25, 34, 0.96) 0%, rgba(13, 14, 18, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.github-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    width: 64px;
+    height: 2px;
+    background: #ffffff;
+}
+
+.github-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.github-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.github-avatar {
+    width: 48px;
+    height: 48px;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+}
+
+.github-identity-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.github-identity-text h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    margin: 0;
+    color: #ffffff;
+}
+
+.github-handle {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.62);
+    margin-top: 0.15rem;
+}
+
+.github-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.github-profile-link:hover,
+.github-profile-link:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.github-profile-link i {
+    font-size: 0.66rem;
+}
+
+.github-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gh-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.15rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    min-width: 0;
+}
+
+.gh-stat:last-child {
+    border-right: 0;
+}
+
+.gh-stat-label {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-stat-value {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.github-latest {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-top: 1.35rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.github-latest[hidden] {
+    display: none;
+}
+
+.gh-latest-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+.gh-latest-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.gh-latest-label {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-latest-message {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gh-latest-meta {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-latest-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    text-decoration: none;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.gh-latest-link:hover,
+.gh-latest-link:focus-visible {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    outline: none;
+}
+
+.gh-stat-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gh-stat-meta i {
+    font-size: 0.62rem;
+}
+
+.github-graph {
+    margin-top: 1.35rem;
+    padding: 1rem 1.1rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.github-graph.is-empty {
+    display: none;
+}
+
+.github-graph-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.github-graph-title {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.github-graph-total {
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+}
+
+.github-heatmap-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.github-heatmap-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.github-heatmap-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.github-months {
+    display: grid;
+    grid-template-rows: 14px;
+    gap: 3px;
+    margin-bottom: 4px;
+    width: max-content;
+}
+
+.github-months span {
+    grid-row: 1;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+}
+
+.github-heatmap {
+    display: grid;
+    grid-template-rows: repeat(7, 11px);
+    gap: 3px;
+    width: max-content;
+}
+
+.gh-cell {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.gh-cell.level-1 {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.gh-cell.level-2 {
+    background: rgba(255, 255, 255, 0.42);
+}
+
+.gh-cell.level-3 {
+    background: rgba(255, 255, 255, 0.68);
+}
+
+.gh-cell.level-4 {
+    background: #ffffff;
+}
+
+.github-heatmap-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 0.65rem;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.64rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.github-heatmap-legend .gh-cell {
+    width: 10px;
+    height: 10px;
+}
+
+.github-heatmap-legend span:first-child {
+    margin-right: 2px;
+}
+
+.github-heatmap-legend span:last-child {
+    margin-left: 2px;
+}
+
+.github-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.9rem 0 0;
+    font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.github-status[hidden] {
+    display: none;
+}
+
+.github-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.github-status.is-error::before {
+    background: #f87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+}
+
+.github-panel.is-loading .gh-stat-value {
+    color: rgba(255, 255, 255, 0.45);
+    animation: ghPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ghPulse {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .github-section {
+        padding: 2rem 0;
+    }
+
+    .github-panel {
+        padding: 1.1rem;
+    }
+
+    .github-panel-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    .github-profile-link {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .github-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gh-stat {
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gh-stat:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .gh-stat:nth-last-child(-n + 2) {
+        border-bottom: 0;
+    }
+
+    .github-graph {
+        padding: 0.85rem 0.8rem 0.7rem;
+    }
+
+    .github-graph-head {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .github-panel.is-loading .gh-stat-value {
+        animation: none;
+    }
+
+    .github-profile-link {
+        transition: none;
+    }
+}

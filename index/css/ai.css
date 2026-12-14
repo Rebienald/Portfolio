@@ -1,0 +1,177 @@
+/* AI assistant section (home page inline chat) */
+.ai-section {
+    padding: 6rem 0 4rem;
+    position: relative;
+    width: 100%;
+}
+.ai-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.ai-section-header h2,
+.ai-section-header p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+.ai-section-header p {
+    margin: 0 auto 1.25rem;
+    max-width: 640px;
+}
+.ai-section-fullscreen-btn {
+    margin: 0 auto;
+}
+.ai-section-mount {
+    width: 100%;
+}
+@media (max-width: 768px) {
+    .ai-section {
+        padding: 2.5rem 0 2rem;
+    }
+    .ai-section-header {
+        align-items: stretch;
+        text-align: left;
+    }
+    .ai-section-header p {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .ai-section-fullscreen-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* AI assistant section is mobile-only; desktop uses the full AI page */
+@media (min-width: 769px) {
+    .ai-section {
+        display: none !important;
+    }
+}
+
+/* Mobile: projects scroll horizontally with a visible orange scrollbar */
+@media (max-width: 768px) {
+    #work .projects-marquee {
+        display: flex !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0.5rem 1rem 1rem !important;
+        cursor: grab !important;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin !important;
+        scrollbar-color: #ff7a18 rgba(255, 255, 255, 0.12) !important;
+    }
+    #work .projects-marquee::-webkit-scrollbar {
+        display: block !important;
+        height: 6px !important;
+    }
+    #work .projects-marquee::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-radius: 0 !important;
+    }
+    #work .projects-marquee::-webkit-scrollbar-thumb {
+        background: #ff7a18 !important;
+        border-radius: 0 !important;
+    }
+    #work .projects-marquee::-webkit-scrollbar-thumb:hover {
+        background: #ff9a4d !important;
+    }
+    #work .projects-marquee-track {
+        display: flex !important;
+        width: max-content !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+    #work .projects-marquee-group {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        grid-template-columns: none !important;
+        width: max-content !important;
+        gap: 1rem !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        transform: none !important;
+        will-change: auto !important;
+    }
+    #work .project-card,
+    #work a.project-card,
+    #work .glass-card.project-card {
+        width: 78vw !important;
+        max-width: 320px !important;
+        min-width: 260px !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        scroll-snap-align: start;
+    }
+}
+
+/* Mobile: peer testimonials scroll horizontally with a visible orange scrollbar */
+@media (max-width: 768px) {
+    #testimonials .testimonials-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0.5rem 1rem 1rem !important;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin !important;
+        scrollbar-color: #ff7a18 rgba(255, 255, 255, 0.12) !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar {
+        display: block !important;
+        height: 6px !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-radius: 0 !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-thumb {
+        background: #ff7a18 !important;
+        border-radius: 0 !important;
+    }
+    #testimonials .testimonials-grid::-webkit-scrollbar-thumb:hover {
+        background: #ff9a4d !important;
+    }
+    #testimonials .testimonials-grid-group {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        grid-template-columns: none !important;
+        width: max-content !important;
+        gap: 1rem !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+    #testimonials .testimonial-deck-card {
+        width: 78vw !important;
+        max-width: 320px !important;
+        min-width: 260px !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        scroll-snap-align: start;
+    }
+    #testimonials .testimonial-deck-card .testi-card-body {
+        max-height: 180px;
+        overflow-y: auto;
+    }
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+

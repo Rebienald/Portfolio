@@ -48,10 +48,10 @@ No front-end framework or build step — the HTML/CSS/JS is served as-is.
 ├── contacts/
 │   └── contact.html        # Contact page
 ├── index/                  # Styles + scripts for the main page
-│   ├── styles.css
+│   ├── css/                # Feature stylesheets (loaded in order, no build)
 │   ├── theme.css
-│   ├── script.js
 │   ├── github.js           # Live GitHub stats
+│   ├── nav.js, reveal.js, projects.js, guestbook.js, …
 │   ├── cv-track.js         # CV download tracking
 │   └── backgrounds.js
 ├── contacts/               # Contact page styles + logic
