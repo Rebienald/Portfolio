@@ -81,7 +81,7 @@ async function handler(req, res) {
             `https://api.github.com/search/commits?q=author:${encodeURIComponent(USER)}&per_page=1`,
             ghHeaders
         ),
-        fetchJson(`${CONTRIBUTIONS_API}/${encodeURIComponent(USER)}`, publicHeaders),
+        fetchJson(`${CONTRIBUTIONS_API}/${encodeURIComponent(USER)}?y=last`, publicHeaders),
     ]);
 
     if (user.status === "rejected" && commits.status === "rejected" && contributions.status === "rejected") {
