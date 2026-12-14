@@ -150,6 +150,14 @@ Render config (`Procfile`, `render.yaml`) and the old `server.js` dev server are
 
 ---
 
+## Contributing
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `refactor:`, `test:`, `ci:`, `docs:`). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```bash
+npm test
+```
+
 ## Contact
 
 - **Email:** rebkheicarpio@gmail.com
