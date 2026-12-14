@@ -1,5 +1,8 @@
 const https = require("https");
 
+const CV_FILENAME = process.env.CV_FILENAME || "Rebienald-Carpio-CV.pdf";
+const SITE_LABEL = process.env.PORTFOLIO_HOST || "www.rebienald.me";
+
 const rateLimitMap = new Map();
 
 const RATE_LIMIT_WINDOW_MS = 60 * 1e3;
@@ -125,7 +128,7 @@ module.exports = async function handler(req, res) {
     const city = req.headers["x-vercel-ip-city"] || "";
     const country = req.headers["x-vercel-ip-country"] || "";
     const region = req.headers["x-vercel-ip-country-region"] || "";
-    const referer = req.headers["referer"] || "https://www.rebienald.me/";
+    const referer = req.headers["referer"] || process.env.PORTFOLIO_URL || "https://www.rebienald.me/";
     const locationStr = [city, region, country].filter(Boolean).join(", ") || "Location Unavailable";
     const formattedDate = new Date().toLocaleString("en-US", {
         timeZone: "Asia/Manila",
@@ -149,7 +152,7 @@ module.exports = async function handler(req, res) {
     <table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13px;">
       <tr>
         <td style="padding:8px 10px;border:1px solid #e0e0e0;background-color:#f8f9fa;font-weight:bold;width:120px;color:#333333;">File</td>
-        <td style="padding:8px 10px;border:1px solid #e0e0e0;color:#111111;">Rebienald-Carpio-CV.pdf</td>
+        <td style="padding:8px 10px;border:1px solid #e0e0e0;color:#111111;">${CV_FILENAME}</td>
       </tr>
       <tr>
         <td style="padding:8px 10px;border:1px solid #e0e0e0;background-color:#f8f9fa;font-weight:bold;color:#333333;">Date &amp; Time</td>
@@ -173,7 +176,7 @@ module.exports = async function handler(req, res) {
       </tr>
     </table>
     <div style="font-size:12px;color:#666666;border-top:1px solid #eeeeee;padding-top:10px;">
-      Automated notification from www.rebienald.me
+      Automated notification from ${SITE_LABEL}
     </div>
   </div>
 </body>
@@ -182,18 +185,18 @@ module.exports = async function handler(req, res) {
 
 A visitor downloaded your CV from your portfolio.
 
-File: Rebienald-Carpio-CV.pdf
+File: ${CV_FILENAME}
 Date & Time: ${formattedDate} (Manila Time)
 Location: ${locationStr}
 IP Address: ${clientIp}
 Referrer: ${referer}
 Device: ${userAgent}
 
-Automated notification from www.rebienald.me`;
+Automated notification from ${SITE_LABEL}`;
     const payload = JSON.stringify({
         from: senderEmail,
         to: [recipientEmail],
-        subject: `CV Download Notification - Rebienald-Carpio-CV.pdf`,
+        subject: `CV Download Notification - ${CV_FILENAME}`,
         html: htmlContent,
         text: textContent,
         headers: {

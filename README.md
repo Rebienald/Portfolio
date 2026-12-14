@@ -107,6 +107,12 @@ That runs `vercel dev`, which serves the static site and the real handlers in `a
 | `GROQ_API_KEY` | Primary LLM provider |
 | `GEMINI_API_KEY` | Fallback LLM provider |
 | `GITHUB_TOKEN` or `GH_TOKEN` | Optional GitHub API auth for `/api/github` |
+| `ALLOWED_ORIGINS` | Extra browser origins allowed to call the write APIs, comma-separated |
+| `CV_FILENAME` | CV file name used in download alerts |
+| `GROQ_MODELS` / `GEMINI_MODELS` | Comma-separated model fallback lists |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used for guestbook likes after RLS |
+
+Every name is listed in `.env.example` (names only). Do not commit `.env`.
 
 ---
 

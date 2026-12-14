@@ -1,8 +1,13 @@
 const fs = require("fs");
 const https = require("https");
 
-const PORTFOLIO_URL = "https://rebienald.me";
-const PORTFOLIO_HOST = "rebienald.me";
+const PORTFOLIO_URL = (process.env.PORTFOLIO_URL || "https://rebienald.me").replace(/\/$/, "");
+const PORTFOLIO_HOST = process.env.PORTFOLIO_HOST || "rebienald.me";
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "rebkheicarpio@gmail.com";
+const OWNER_PHONE = process.env.OWNER_PHONE || "09628489009";
+const LINKEDIN_URL =
+    process.env.LINKEDIN_URL || "https://www.linkedin.com/in/rebienald-khei-carpio-229208416/";
+const GITHUB_PROFILE_URL = process.env.GITHUB_PROFILE_URL || "https://github.com/rebienalddev/Portfolio";
 
 function normalizePortfolioLinks(text) {
     let value = String(text || "");
@@ -16,11 +21,11 @@ function normalizePortfolioLinks(text) {
 const FALLBACK_KNOWLEDGE = `Name: Carpio Rebienald Khei
 Title: Full-Stack Web & Mobile Developer, Software Developer, IT Student
 Address: Evangelista St., Talaba IV, Bacoor, Cavite
-Email: rebkheicarpio@gmail.com
-Phone: 09628489009
-Portfolio: https://rebienald.me/
-GitHub: https://github.com/rebienalddev/Portfolio
-LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
+Email: ${CONTACT_EMAIL}
+Phone: ${OWNER_PHONE}
+Portfolio: ${PORTFOLIO_URL}/
+GitHub: ${GITHUB_PROFILE_URL}
+LinkedIn: ${LINKEDIN_URL}
 
 Summary:
 IT student at Cavite State University with 4+ years of experience building full-stack web applications, mobile applications, Discord bots, and AI-powered systems. Skilled in Java, JavaScript, C#, PHP, Node.js, ASP.NET, .NET MAUI, MySQL, SQLite, MongoDB, and Supabase. Focused on developing practical software that solves real-world problems.
@@ -595,7 +600,7 @@ Use ONLY these exact project titles, verbatim:
 
 Never mention, repeat, or hint at any old nicknames or former project names. If the user mentions an old name, silently translate it to the exact project title above and reply without repeating the old name.
 Always say "6 peer testimonials", never 7.
-The ONLY portfolio link you may ever output is exactly https://rebienald.me. Never mention any other portfolio domain or variant, including rebkhei.vercel.app, rebienald.vercel.app, or any www/preview/production alias.
+The ONLY portfolio link you may ever output is exactly ${PORTFOLIO_URL}. Never mention any other portfolio domain or variant, including rebkhei.vercel.app, rebienald.vercel.app, or any www/preview/production alias.
 
 RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
 1. SUMMARIZED YET IMPRESSIVE (NO WALLS OF TEXT):
@@ -616,7 +621,7 @@ RESPONSE STYLE & BREVITY RULES (STRICT & ABSOLUTE):
    - Use bold text (**bold**) for key technologies, metrics, and achievements.
    - Use clean, short bullet points (- item) for scannability.
    - End with a quick 1-sentence prompt inviting them to explore a live demo or get in touch.
-   - Contact details when relevant: Email: rebkheicarpio@gmail.com | Phone: 09628489009 | Portfolio: https://rebienald.me | LinkedIn: https://www.linkedin.com/in/rebienald-khei-carpio-229208416/
+   - Contact details when relevant: Email: ${CONTACT_EMAIL} | Phone: ${OWNER_PHONE} | Portfolio: ${PORTFOLIO_URL} | LinkedIn: ${LINKEDIN_URL}
    - NEVER output internal reasoning, <think> tags, or conversational fluff.
 
 Verified Portfolio Knowledge Base:
@@ -641,11 +646,16 @@ ${normalizeKnowledge(ragContext)}
     const deadline = Date.now() + 25000;
     const remaining = () => Math.max(0, deadline - Date.now());
     if (groqKey) {
-        const groqModels = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "allam-2-7b"];
+        const groqModels = String(
+            process.env.GROQ_MODELS || "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b,allam-2-7b"
+        )
+            .split(",")
+            .map((name) => name.trim())
+            .filter(Boolean);
         for (const model of groqModels) {
             if (remaining() < 1500) break;
             try {
-                const groqUrl = "https://api.groq.com/openai/v1/chat/completions";
+                const groqUrl = process.env.GROQ_API_URL || "https://api.groq.com/openai/v1/chat/completions";
                 const res = await postJSON(
                     groqUrl,
                     {
@@ -681,7 +691,16 @@ ${normalizeKnowledge(ragContext)}
         }
     }
     if (geminiKey) {
-        const geminiModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"];
+        const geminiModels = String(
+            process.env.GEMINI_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-3.5-flash,gemini-flash-latest"
+        )
+            .split(",")
+            .map((name) => name.trim())
+            .filter(Boolean);
+        const geminiBase = (process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com/v1beta/models").replace(
+            /\/$/,
+            ""
+        );
         const geminiContents = [
             ...sanitizedHistory.map((h) => ({
                 role: h.role === "assistant" ? "model" : "user",
@@ -703,7 +722,7 @@ ${normalizeKnowledge(ragContext)}
         for (const model of geminiModels) {
             if (remaining() < 1500) break;
             try {
-                const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiKey}`;
+                const geminiUrl = `${geminiBase}/${model}:generateContent?key=${geminiKey}`;
                 const res = await postJSON(
                     geminiUrl,
                     {},
@@ -733,7 +752,7 @@ ${normalizeKnowledge(ragContext)}
             }
         }
     }
-    return "I'm having a brief connection delay reaching the AI engine. Feel free to ask again or reach out to Reb directly at rebkheicarpio@gmail.com!";
+    return `I'm having a brief connection delay reaching the AI engine. Feel free to ask again or reach out to Reb directly at ${CONTACT_EMAIL}!`;
 }
 
 module.exports = {

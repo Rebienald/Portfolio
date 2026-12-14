@@ -1,4 +1,5 @@
 const https = require("https");
+const { applyCors, forbidForeignOrigin } = require("./config");
 
 const rateLimitMap = new Map();
 
@@ -8,7 +9,7 @@ const MAX_MESSAGES_PER_WINDOW = 3;
 
 const MIN_COOLDOWN_MS = 20 * 1e3;
 
-setInterval(
+const cleanupTimer = setInterval(
     () => {
         const now = Date.now();
         for (const [ip, timestamps] of rateLimitMap.entries()) {
@@ -22,6 +23,7 @@ setInterval(
     },
     15 * 60 * 1e3
 );
+if (cleanupTimer.unref) cleanupTimer.unref();
 
 function getClientIp(req) {
     const forwarded = req.headers["x-forwarded-for"];
@@ -72,12 +74,11 @@ function sanitizeHtml(str) {
 }
 
 module.exports = async function handler(req, res) {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    applyCors(req, res, "POST, OPTIONS");
     if (req.method === "OPTIONS") {
-        return res.status(200).end();
+        return res.status(204).end();
     }
+    if (forbidForeignOrigin(req, res)) return;
     if (req.method !== "POST") {
         return res.status(405).json({
             error: "Method not allowed. Use POST.",
@@ -163,7 +164,7 @@ module.exports = async function handler(req, res) {
     <div style="font-weight:bold;font-size:13px;margin-bottom:6px;color:#333333;">Message:</div>
     <div style="padding:12px;border:1px solid #e0e0e0;background-color:#fafafa;border-radius: 0;white-space:pre-wrap;font-size:13px;color:#111111;margin-bottom:16px;line-height:1.5;">${safeMessage}</div>
     <div style="font-size:12px;color:#666666;border-top:1px solid #eeeeee;padding-top:10px;">
-      Automated notification from www.rebienald.me
+      Automated notification from ${process.env.PORTFOLIO_HOST || "www.rebienald.me"}
     </div>
   </div>
 </body>

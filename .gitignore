@@ -9,3 +9,4 @@ contacts/messages.db
 *.log
 .vercel
 .env*
+!.env.example

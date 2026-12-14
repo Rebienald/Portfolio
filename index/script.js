@@ -3154,8 +3154,6 @@ document.addEventListener("DOMContentLoaded", () => {
             })
             .join("");
     }
-    const SB_GB_URL = "https://ngjckggjadtoevbnhjhi.supabase.co/rest/v1/comments";
-    const SB_GB_KEY = "sb_publishable_zFd8VxxbMxpu7wFblnC36w_8Np8JVVf";
     async function fetchGuestbookData() {
         try {
             const res = await fetch("/api/guestbook");
@@ -3164,36 +3162,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (data.entries && data.entries.length) {
                     guestbookEntries = data.entries;
                 }
-            } else {
-                const sbRes = await fetch(`${SB_GB_URL}?select=*&order=id.desc`, {
-                    headers: {
-                        apikey: SB_GB_KEY,
-                        Authorization: `Bearer ${SB_GB_KEY}`,
-                    },
-                });
-                if (sbRes.ok) {
-                    const sbEntries = await sbRes.json();
-                    if (Array.isArray(sbEntries) && sbEntries.length) {
-                        guestbookEntries = sbEntries;
-                    }
-                }
             }
-        } catch (err) {
-            try {
-                const sbRes = await fetch(`${SB_GB_URL}?select=*&order=id.desc`, {
-                    headers: {
-                        apikey: SB_GB_KEY,
-                        Authorization: `Bearer ${SB_GB_KEY}`,
-                    },
-                });
-                if (sbRes.ok) {
-                    const sbEntries = await sbRes.json();
-                    if (Array.isArray(sbEntries) && sbEntries.length) {
-                        guestbookEntries = sbEntries;
-                    }
-                }
-            } catch (e) {}
-        }
+        } catch (err) {}
         renderGuestbook(guestbookEntries);
     }
     window.likeGuestbookEntry = async function (id, btn) {
@@ -3212,29 +3182,18 @@ document.addEventListener("DOMContentLoaded", () => {
             countSpan.innerText = newCount;
         }
         try {
-            await fetch("/api/guestbook/like", {
+            await fetch("/api/guestbook", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
+                    action: "like",
                     id: id,
-                }),
-            });
-        } catch (err) {}
-        try {
-            await fetch(`${SB_GB_URL}?id=eq.${id}`, {
-                method: "PATCH",
-                headers: {
-                    apikey: SB_GB_KEY,
-                    Authorization: `Bearer ${SB_GB_KEY}`,
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
                     likes: newCount,
                 }),
             });
-        } catch (e) {}
+        } catch (err) {}
     };
     document.addEventListener("DOMContentLoaded", () => {
         fetchGuestbookData();
@@ -3306,17 +3265,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     }),
                     likes: 0,
                 };
-                try {
-                    await fetch(SB_GB_URL, {
-                        method: "POST",
-                        headers: {
-                            apikey: SB_GB_KEY,
-                            Authorization: `Bearer ${SB_GB_KEY}`,
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(newCard),
-                    });
-                } catch (e) {}
                 try {
                     const res = await fetch("/api/guestbook", {
                         method: "POST",
