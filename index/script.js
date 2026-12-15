@@ -1072,6 +1072,7 @@ const PROJECT_MODAL_DATA = {
         subtitle:
             "A privacy-focused Retrieval-Augmented Generation (RAG) and local LLM inference platform built with Python, Agno v2.0, and Ollama (supporting Qwen 3, Gemma 3, and DeepSeek-R1). Hosted on a dedicated remote PC, it enables fully offline document querying and web-augmented reasoning through LangChain ingestion pipelines, snowflake-arctic-embed embeddings, a Dockerized Qdrant vector database, and an interactive Streamlit interface.",
         heroImage: "projectimages/qwen.jpeg",
+        liveUrl: "https://github.com/rebienalddev/Self-Hosted-Enterprise-RAG-Engine-Local-LLM-CLI-Platform",
         heroTags: [
             {
                 icon: "fas fa-robot",
