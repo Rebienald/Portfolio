@@ -1980,7 +1980,7 @@ const PROJECT_MODAL_DATA = {
                 desc: "Engineered with environment auto-detection supporting local LAMPP development with automatic fallback to live cPanel MySQL clusters.",
             },
         ],
-        liveUrl: "https://cupofstory.hstn.me/cupofcoffee/user/index.php",
+        liveUrl: "https://cupofstory.hstn.me/",
         liveBtnText: "View Live Web App",
         isPrivate: false,
     },
