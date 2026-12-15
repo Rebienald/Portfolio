@@ -588,7 +588,31 @@
                 </div>
 
                 <div class="github-content-layout">
-                    <div class="github-video-wrap">
+                    <div class="github-video-wrap" id="githubChibiWrap" role="button" tabindex="0" aria-label="Chat with GitHub Chibi">
+                        <div class="chibi-hint-pill" id="chibiHintPill">Click me to chat!</div>
+                        <div class="chibi-speech-bubble" id="chibiSpeechBubble" aria-hidden="true">
+                            <div class="chibi-bubble-header">
+                                <span class="chibi-bubble-title">Rebienald</span>
+                                <button type="button" class="chibi-bubble-close" id="chibiBubbleClose" aria-label="Close chat">&times;</button>
+                            </div>
+                            <div class="chibi-bubble-messages" id="chibiBubbleMessages">
+                                <div class="chibi-msg chibi-msg-bot">Hey! Ask me anything about my GitHub or projects!</div>
+                            </div>
+                            <form class="chibi-bubble-form" id="chibiBubbleForm">
+                                <input
+                                    type="text"
+                                    class="chibi-bubble-input"
+                                    id="chibiBubbleInput"
+                                    placeholder="Ask Rebienald..."
+                                    autocomplete="off"
+                                    maxlength="300"
+                                />
+                                <button type="submit" class="chibi-bubble-send" aria-label="Send message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                            <div class="chibi-bubble-tail"></div>
+                        </div>
                         <video
                             class="github-mascot-video"
                             src="github.webm"
@@ -1868,6 +1892,7 @@
         <script src="index/boot.js?v=20261214-1" defer></script>
 
         <script src="chatbot/chatbot.js?v=20261205-3" defer></script>
+        <script src="chatbot/chibi-chat.js?v=20261215-1" defer></script>
 
         <script src="index/backgrounds.js"></script>
     </body>

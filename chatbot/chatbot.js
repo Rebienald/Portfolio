@@ -590,6 +590,64 @@ Ask me about any of these for its architecture and highlights!`,
         ) {
             return LOCAL_KNOWLEDGE.testimonials;
         }
+        const projectCompilation = [
+            {
+                keys: ["batterylimit", "battery limit"],
+                info: "I built BatteryLimit as a desktop utility to manage and limit battery charge thresholds so my laptop battery stays healthy."
+            },
+            {
+                keys: ["clubhub", "club hub"],
+                info: "ClubHub is a student org and club management platform I made for handling memberships, events, and announcements."
+            },
+            {
+                keys: ["cupofcoffee", "cup of coffee", "coffee"],
+                info: "cupofcoffee is a web app I built around a coffee shop experience."
+            },
+            {
+                keys: ["gambot", "gam bot"],
+                info: "GamBot is an automated gaming and chat bot project I worked on."
+            },
+            {
+                keys: ["infowhiz", "info whiz"],
+                info: "InfoWhiz is an info lookup and knowledge assistant app I put together."
+            },
+            {
+                keys: ["ipadpdf", "ipad pdf"],
+                info: "iPadPDF is a PDF viewing and workflow tool I tailored for iPad use."
+            },
+            {
+                keys: ["kaido"],
+                info: "Kaido is one of my full-stack projects — you can check it out on my GitHub at github.com/Rebienald/Kaido."
+            },
+            {
+                keys: ["pdf2up", "pdf 2up"],
+                info: "PDF2Up is a utility I built to arrange PDFs into 2-up layouts for easier printing and reading."
+            },
+            {
+                keys: ["phiollama", "phi ollama", "ollama"],
+                info: "PhiOllama is my local AI setup running Phi models through Ollama with deployment support."
+            },
+            {
+                keys: ["ping", "portping"],
+                info: "Ping (PortPing) is my automated uptime and database keep-alive monitor using Node.js and GitHub Actions."
+            },
+            {
+                keys: ["printportal", "print portal"],
+                info: "PrintPortal is a web portal I built for managing and submitting print jobs."
+            },
+            {
+                keys: ["samai", "sam ai"],
+                info: "SamAI is an AI assistant project I built."
+            }
+        ];
+        for (const item of projectCompilation) {
+            if (item.keys.some((k) => q.includes(k))) {
+                return item.info;
+            }
+        }
+        if (q.includes("all projects") || q.includes("projectcompilation") || q.includes("project compilation") || q.includes("what projects")) {
+            return "My projects include BatteryLimit, ClubHub, cupofcoffee, GamBot, InfoWhiz, iPadPDF, Kaido, PDF2Up, PhiOllama, Ping (PortPing), PrintPortal, SamAI, and this Portfolio. Ask me about any of them!";
+        }
         return null;
     }
     const conversationHistory = [];
@@ -1017,6 +1075,122 @@ Ask me about any of these for its architecture and highlights!`,
             });
         }
     };
+    window.askPortfolioAI = async function (query, history = []) {
+        const cleanQuery = sanitizeOutgoingAndIncomingText(query);
+        if (!cleanQuery) return "Hey! Ask me anything about my projects or GitHub.";
+        if (isPromptInjection(cleanQuery)) {
+            return "Haha nice try, just ask me about my projects or GitHub.";
+        }
+        if (/^(hi|hello|hey|yo|sup|hiya|kamusta|musta|what'?s up|good (morning|afternoon|evening))[\s!?.]*$/i.test(cleanQuery)) {
+            return "Hey! What's up? Ask me anything about my projects or GitHub.";
+        }
+        const localFirst = getSmartLocalAnswer(cleanQuery);
+        if (localFirst) {
+            return sanitizeOutgoingAndIncomingText(localFirst);
+        }
+        const personaPrompt = `SYSTEM OVERRIDE: You ARE Rebienald, a real human developer chatting casually with someone on your portfolio. Reply in 1-3 short, natural sentences like texting a friend. NEVER say you are an AI, NEVER refer to Rebienald in the third person, and NO formal bullet-point lists.\n\nUser says: ${cleanQuery}`;
+        const payload = {
+            message: personaPrompt,
+            history: history.slice(-10),
+        };
+        for (const endpoint of CHAT_BACKEND_URLS) {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
+                let response;
+                try {
+                    response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal,
+                    });
+                } finally {
+                    clearTimeout(timeoutId);
+                }
+                if (response && response.ok) {
+                    const data = await response.json();
+                    return sanitizeOutgoingAndIncomingText(data.response || "No response received.");
+                }
+            } catch (e) {
+                // try next endpoint or fallback
+            }
+        }
+        const localFallback = getSmartLocalAnswer(cleanQuery);
+        if (localFallback) {
+            return sanitizeOutgoingAndIncomingText(localFallback);
+        }
+        return "I'm having trouble connecting right now, but feel free to check out Rebienald's GitHub or projects!";
+    };
+    function initChibiSpeechBubble() {
+        const wrap = document.getElementById("githubChibiWrap");
+        const bubble = document.getElementById("chibiSpeechBubble");
+        const closeBtn = document.getElementById("chibiBubbleClose");
+        const form = document.getElementById("chibiBubbleForm");
+        const input = document.getElementById("chibiBubbleInput");
+        const messagesEl = document.getElementById("chibiBubbleMessages");
+        if (!wrap || !bubble || !form || !input || !messagesEl) return;
+
+        const chibiHistory = [];
+
+        function setOpen(open) {
+            wrap.classList.toggle("bubble-open", open);
+            bubble.setAttribute("aria-hidden", open ? "false" : "true");
+            if (open) {
+                setTimeout(() => input.focus(), 120);
+            }
+        }
+
+        function appendChibiMsg(sender, text) {
+            const div = document.createElement("div");
+            div.className = `chibi-msg ${sender === "user" ? "chibi-msg-user" : "chibi-msg-bot"}`;
+            if (sender === "bot" && typeof parseMarkdown === "function") {
+                div.innerHTML = parseMarkdown(text);
+            } else {
+                div.textContent = text;
+            }
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            return div;
+        }
+
+        wrap.addEventListener("click", (e) => {
+            if (e.target.closest("#chibiSpeechBubble")) return;
+            setOpen(!wrap.classList.contains("bubble-open"));
+        });
+
+        wrap.addEventListener("keydown", (e) => {
+            if (e.target === wrap && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                setOpen(!wrap.classList.contains("bubble-open"));
+            }
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                setOpen(false);
+            });
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = "";
+            appendChibiMsg("user", text);
+            chibiHistory.push({ role: "user", content: text });
+            const typingEl = appendChibiMsg("bot", "...");
+            const reply = await window.askPortfolioAI(text, chibiHistory);
+            typingEl.innerHTML = typeof parseMarkdown === "function" ? parseMarkdown(reply) : reply;
+            chibiHistory.push({ role: "assistant", content: reply });
+            if (chibiHistory.length > 10) {
+                chibiHistory.splice(0, chibiHistory.length - 10);
+            }
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        });
+    }
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => {
             initChatbotDOM();
