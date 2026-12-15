@@ -58,6 +58,7 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Embeddings & Vector Database: Custom OllamaEmbedderr using snowflake-arctic-embed (1024 dimensions) stored in a Dockerized Qdrant vector database for semantic similarity search.
   * Features: RAG/direct-LLM mode toggling, adjustable similarity thresholds, optional Exa web search fallback, and source-cited responses.
   * Status: Private self-hosted deployment on a dedicated remote PC.
+  * GitHub URL: https://github.com/rebienalddev/Self-Hosted-Enterprise-RAG-Engine-Local-LLM-CLI-Platform
 
 2. AI Document Tutoring & Quiz Platform (June - July 2026 - Flagship AI System):
 - Overview: AI-powered study companion and document tutoring web application built for interactive PDF analysis, automated quiz generation, and Retrieval-Augmented Generation (RAG).
