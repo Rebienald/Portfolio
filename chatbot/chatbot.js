@@ -359,7 +359,7 @@ A high-performance AI study companion and document tutor with full **RAG (Retrie
 
 - 🎨 **Modern Experience**: Responsive UI with semantic HTML5, CSS3 glassmorphism, and Vanilla JavaScript.
 - 🛒 **Core Features**: Real-time cart state management, dynamic pricing, and modal-based order customization.
-- 🌐 **Live Demo**: [Open Demo](http://cupofstory.infinityfreeapp.com/)`,
+- 🌐 **Live Demo**: [Open Demo](https://cupofstory.hstn.me/)`,
         infowhiz: `👑 **AI Integrated Gamified Programming Learning Platform** (Award-Winning Flagship Project):
 
 An AI-powered gamified learning platform for beginner programmers (Java, C#, PHP, JS):

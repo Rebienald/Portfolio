@@ -104,7 +104,7 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Backend & Database: PHP 8, MySQL / MariaDB with PDO transactions and dual local/cloud environment connectivity.
   * Role Architecture: Customer Self-Ordering POS with real-time order lifecycle polling, Barista Kitchen Display System (KDS) with drink checklists and refund handling, and Owner Dashboard with product catalog controls and sales analytics.
   * Frontend & Styling: Vanilla JavaScript ES6+, HTML5, HTML2Canvas receipt engine, CSS3 Minimalist Paper Design System (#fbf9f5 canvas, #4a332a espresso accents, zero bloated frameworks or distracting gradients).
-  * Live URL: https://cupofstory.hstn.me/cupofcoffee/user/index.php
+  * Live URL: https://cupofstory.hstn.me/
 
 7. Student Organization and Announcement Portal (April 2024):
 - Overview: PHP-based web platform for managing student organization operations, member directories, and campus event announcements.
