@@ -50,6 +50,15 @@ Verified Projects & Technical Specifications (Scanned Source Code & Documentatio
   * Web Server: Apache web server via XAMPP / custom hosting.
   * Live URL: https://infowhiz.hstn.me/Pages/index
 
+1b. Self-Hosted Enterprise RAG Engine & Local LLM Inference Platform (December 2026 - Latest Project):
+- Overview: Privacy-focused Retrieval-Augmented Generation (RAG) and local LLM inference platform hosted on a dedicated remote PC for offline document querying and web-augmented reasoning.
+- Technical Architecture & Technical Specs:
+  * Core Stack: Python, Streamlit, Agno v2.0, Ollama (supporting Qwen 3 1.7b/8b, Gemma 3 1b/4b, and DeepSeek-R1 1.5b).
+  * Document & Web Ingestion: LangChain PyPDFLoader and WebBaseLoader with RecursiveCharacterTextSplitter chunking and metadata tracking.
+  * Embeddings & Vector Database: Custom OllamaEmbedderr using snowflake-arctic-embed (1024 dimensions) stored in a Dockerized Qdrant vector database for semantic similarity search.
+  * Features: RAG/direct-LLM mode toggling, adjustable similarity thresholds, optional Exa web search fallback, and source-cited responses.
+  * Status: Private self-hosted deployment on a dedicated remote PC.
+
 2. AI Document Tutoring & Quiz Platform (June - July 2026 - Flagship AI System):
 - Overview: AI-powered study companion and document tutoring web application built for interactive PDF analysis, automated quiz generation, and Retrieval-Augmented Generation (RAG).
 - Technical Architecture & Technical Specs:
@@ -249,6 +258,8 @@ const STOPWORDS = new Set([
 
 const ALIAS_MAP = {
     infowhiz: ["AI Integrated Gamified Programming Learning Platform", "CheeseWhiz", "CodeDefuse", "CodeQuest"],
+    qwen: ["Self-Hosted Enterprise RAG Engine & Local LLM Inference Platform", "Ollama", "Qdrant", "Agno"],
+    "qwen-rag": ["Self-Hosted Enterprise RAG Engine & Local LLM Inference Platform", "Ollama", "Qdrant", "Agno"],
     whiz: ["AI Integrated Gamified Programming Learning Platform", "CheeseWhiz"],
     samai: ["AI Document Tutoring & Quiz Platform", "PDFChunker", "SearchService"],
     sam: ["AI Document Tutoring & Quiz Platform"],

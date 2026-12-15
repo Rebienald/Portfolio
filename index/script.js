@@ -1058,6 +1058,62 @@ document.addEventListener("dragstart", (e) => {
 });
 
 const PROJECT_MODAL_DATA = {
+    "qwen-rag": {
+        id: "qwen-rag",
+        title: "Self-Hosted Enterprise RAG Engine & Local LLM Inference Platform",
+        titleSub: "Offline Document Querying & Local LLM Reasoning",
+        badges: [
+            {
+                text: "SELF-HOSTED AI",
+                class: "primary",
+                icon: "fas fa-server",
+            },
+        ],
+        subtitle:
+            "A privacy-focused Retrieval-Augmented Generation (RAG) and local LLM inference platform built with Python, Agno v2.0, and Ollama (supporting Qwen 3, Gemma 3, and DeepSeek-R1). Hosted on a dedicated remote PC, it enables fully offline document querying and web-augmented reasoning through LangChain ingestion pipelines, snowflake-arctic-embed embeddings, a Dockerized Qdrant vector database, and an interactive Streamlit interface.",
+        heroImage: "projectimages/qwen.jpeg",
+        heroTags: [
+            {
+                icon: "fas fa-robot",
+                text: "Qwen 3, Gemma 3 & DeepSeek-R1 via Ollama",
+            },
+            {
+                icon: "fas fa-database",
+                text: "Qdrant Vector DB + snowflake-arctic-embed",
+            },
+            {
+                icon: "fas fa-server",
+                text: "Hosted on Dedicated Remote PC",
+            },
+        ],
+        techStack: [
+            { name: "Python" },
+            { name: "Streamlit" },
+            { name: "Agno v2.0" },
+            { name: "Ollama" },
+            { name: "Qdrant" },
+            { name: "LangChain" },
+            { name: "Exa" },
+        ],
+        features: [
+            {
+                title: "Multi-Model Local Inference (Remote Host)",
+                desc: "Runs Qwen 3 (1.7B, 8B), Gemma 3 (1B, 4B), and DeepSeek-R1 (1.5B) locally via Ollama on a dedicated remote PC, keeping all inference private without external cloud LLM APIs.",
+            },
+            {
+                title: "PDF & Web-Content Ingestion Pipeline",
+                desc: "Extracts and chunks PDFs and web URLs using LangChain PyPDFLoader, WebBaseLoader, and RecursiveCharacterTextSplitter with metadata tracking for source attribution.",
+            },
+            {
+                title: "Qdrant Vector Search & Embeddings",
+                desc: "Generates 1024-dimensional embeddings via a custom OllamaEmbedderr (snowflake-arctic-embed) and stores them in a Dockerized Qdrant vector database for fast semantic similarity search.",
+            },
+            {
+                title: "Flexible RAG Controls & Exa Web Fallback",
+                desc: "Provides an interactive Streamlit UI with RAG/direct-LLM mode toggling, adjustable similarity thresholds, optional Exa web search fallback when document context is insufficient, and source-cited responses.",
+            },
+        ],
+    },
     infowhiz: {
         id: "infowhiz",
         title: "AI Integrated Gamified Programming Learning Platform",
