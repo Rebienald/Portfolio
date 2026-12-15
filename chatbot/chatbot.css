@@ -758,6 +758,10 @@ body.ai-page .chatbot-window.expanded .chat-input {
         height: calc(100dvh - 64px);
     }
 
+    body.ai-page .chat-header {
+        display: none;
+    }
+
     body.ai-page .chat-header,
     body.ai-page .chat-messages,
     body.ai-page .chat-suggestions,
