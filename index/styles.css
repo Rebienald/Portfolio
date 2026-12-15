@@ -370,7 +370,7 @@ section {
     }
 }
 .about-section {
-    padding: 18rem 0;
+    padding: 5rem 0;
     background: var(--bg-base);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -465,50 +465,36 @@ section {
     z-index: 1;
 }
 .hero-orange-glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 450px;
-    height: 450px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
-    pointer-events: none;
-    z-index: 2;
+    display: none;
 }
 .hero-visual-inner {
     position: relative;
     width: 100%;
     max-width: 520px;
-    aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 .orbit-svg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
+    display: none;
 }
 .portrait-card {
     position: relative;
-    width: 260px;
-    height: 320px;
+    width: 520px;
+    height: auto;
     border-radius: 0;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.9),
-        0 0 30px rgba(255, 255, 255, 0.1);
+    overflow: visible;
+    border: none;
+    box-shadow: none;
     z-index: 5;
-    background: #0d0e12;
+    background: transparent;
 }
 .portrait-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: contrast(1.05) brightness(0.95);
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.75));
 }
 .stats-badge-card {
     position: absolute;
@@ -836,106 +822,91 @@ section {
         transform: translateY(0px) scale(1);
     }
 }
-.php-card {
-    top: 50%;
-    left: 50%;
-    animation: orbit-php 25s linear infinite;
+@keyframes belt-orbit {
+    0% {
+        transform: translate(calc(-50% + 215px), calc(-50% + 0px)) scale(0.9);
+        z-index: 10;
+        opacity: 0.9;
+    }
+    12.5% {
+        transform: translate(calc(-50% + 152px), calc(-50% + 39px)) scale(1.04);
+        z-index: 10;
+        opacity: 1;
+    }
+    25% {
+        transform: translate(calc(-50% + 0px), calc(-50% + 55px)) scale(1.12);
+        z-index: 10;
+        opacity: 1;
+    }
+    37.5% {
+        transform: translate(calc(-50% - 152px), calc(-50% + 39px)) scale(1.04);
+        z-index: 10;
+        opacity: 1;
+    }
+    50% {
+        transform: translate(calc(-50% - 215px), calc(-50% + 0px)) scale(0.9);
+        z-index: 2;
+        opacity: 0.85;
+    }
+    62.5% {
+        transform: translate(calc(-50% - 152px), calc(-50% - 39px)) scale(0.76);
+        z-index: 2;
+        opacity: 0.68;
+    }
+    75% {
+        transform: translate(calc(-50% + 0px), calc(-50% - 55px)) scale(0.7);
+        z-index: 2;
+        opacity: 0.6;
+    }
+    87.5% {
+        transform: translate(calc(-50% + 152px), calc(-50% - 39px)) scale(0.76);
+        z-index: 2;
+        opacity: 0.68;
+    }
+    100% {
+        transform: translate(calc(-50% + 215px), calc(-50% + 0px)) scale(0.9);
+        z-index: 10;
+        opacity: 0.9;
+    }
 }
-.js-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    animation: orbit-js 25s linear infinite;
-}
-.node-card {
-    bottom: auto;
-    top: 50%;
-    left: 50%;
-    animation: orbit-node 25s linear infinite;
-}
-.tailwind-card {
-    bottom: auto;
-    right: auto;
-    top: 50%;
-    left: 50%;
-    animation: orbit-tailwind 25s linear infinite;
-}
-.mysql-card {
-    top: 50%;
-    left: 50%;
-    animation: orbit-mysql 25s linear infinite;
-}
-.github-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    animation: orbit-github 25s linear infinite;
-}
-.csharp-card {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-csharp 20s linear infinite;
-}
-.java-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-java 20s linear infinite;
-}
-.netbeans-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-netbeans 20s linear infinite;
-}
-.mongodb-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-mongodb 20s linear infinite;
-}
-.supabase-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-supabase 20s linear infinite;
-}
-.zorin-card {
-    top: 50%;
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-zorin 20s linear infinite;
-}
-.bootstrap-card {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-bootstrap 15s linear infinite;
-}
-.vscode-card {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-vscode 15s linear infinite;
-}
-.androidstudio-card {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-androidstudio 15s linear infinite;
-}
+.php-card,
+.js-card,
+.node-card,
+.tailwind-card,
+.mysql-card,
+.github-card,
+.csharp-card,
+.java-card,
+.netbeans-card,
+.mongodb-card,
+.supabase-card,
+.zorin-card,
+.bootstrap-card,
+.vscode-card,
+.androidstudio-card,
 .git-card {
-    top: 50%;
+    top: 54%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbit-git 15s linear infinite;
+    right: auto;
+    bottom: auto;
+    animation: belt-orbit 24s linear infinite;
 }
+.php-card { animation-delay: 0s; }
+.js-card { animation-delay: -1.5s; }
+.node-card { animation-delay: -3s; }
+.tailwind-card { animation-delay: -4.5s; }
+.mysql-card { animation-delay: -6s; }
+.github-card { animation-delay: -7.5s; }
+.csharp-card { animation-delay: -9s; }
+.java-card { animation-delay: -10.5s; }
+.netbeans-card { animation-delay: -12s; }
+.mongodb-card { animation-delay: -13.5s; }
+.supabase-card { animation-delay: -15s; }
+.zorin-card { animation-delay: -16.5s; }
+.bootstrap-card { animation-delay: -18s; }
+.vscode-card { animation-delay: -19.5s; }
+.androidstudio-card { animation-delay: -21s; }
+.git-card { animation-delay: -22.5s; }
 .tech-float-card:hover {
     animation-play-state: paused;
 }
@@ -2715,7 +2686,7 @@ footer .verse-ref {
         width: 100% !important;
         height: 340px !important;
         position: relative !important;
-        margin: 0.25rem 0 !important;
+        margin: 2.5rem 0 1rem 0 !important;
         overflow: hidden !important;
         border-radius: 0 !important;
     }
@@ -2737,10 +2708,11 @@ footer .verse-ref {
         top: 50% !important;
         left: 50% !important;
         transform: translate(-50%, -50%) !important;
-        width: 510px !important;
+        width: 780px !important;
+        max-width: none !important;
         height: auto !important;
         margin: 0 !important;
-        z-index: 2 !important;
+        z-index: 5 !important;
         overflow: visible !important;
     }
     .portrait-image {
