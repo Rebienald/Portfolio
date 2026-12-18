@@ -12,19 +12,41 @@
         }
         return Array.from(new Set(urls));
     })();
-    const MAX_MESSAGES_PER_WINDOW = 8;
-    const RATE_LIMIT_WINDOW_MS = 6e4;
-    const chatTimestamps = [];
-    function checkRateLimit() {
-        const now = Date.now();
-        while (chatTimestamps.length > 0 && chatTimestamps[0] < now - RATE_LIMIT_WINDOW_MS) {
-            chatTimestamps.shift();
+    function chatLimit() {
+        return window.RebienaldChatLimit || null;
+    }
+    let mainChatGuard = null;
+    function ensureRateStatus(form, id, className) {
+        let status = document.getElementById(id);
+        if (!status && form && form.parentNode) {
+            status = document.createElement("p");
+            status.id = id;
+            status.className = className;
+            status.setAttribute("role", "status");
+            status.setAttribute("aria-live", "polite");
+            form.parentNode.insertBefore(status, form);
         }
-        if (chatTimestamps.length >= MAX_MESSAGES_PER_WINDOW) {
-            return false;
+        return status;
+    }
+    function getMainChatGuard() {
+        const limit = chatLimit();
+        if (!limit) return { start() {}, render() {}, flash() {}, stop() {} };
+        if (mainChatGuard) return mainChatGuard;
+        const form = document.getElementById("chatInputForm");
+        mainChatGuard = limit.createUiGuard({
+            input: document.getElementById("chatInput"),
+            button: document.getElementById("chatSendBtn"),
+            status: ensureRateStatus(form, "chatRateNotice", "chat-rate-notice"),
+        });
+        return mainChatGuard;
+    }
+    function showChatLimit(result) {
+        const guard = getMainChatGuard();
+        if (result && result.code === "oversize") {
+            guard.flash(result.message);
+            return;
         }
-        chatTimestamps.push(now);
-        return true;
+        guard.start();
     }
     const PROMPT_INJECTION_PATTERNS = [
         /ignore\s+(all\s+)?(previous\s+|prior\s+)?instructions/i,
@@ -815,28 +837,51 @@ Ask me about any of these for its architecture and highlights!`,
             .join("");
         suggestionsContainer.style.display = "flex";
     }
+    function trimConversationHistory() {
+        if (conversationHistory.length > 16) {
+            conversationHistory.splice(0, conversationHistory.length - 16);
+        }
+    }
+    function replyFromLocalFallback(query) {
+        const localFallback = getSmartLocalAnswer(query);
+        if (localFallback) {
+            const fallbackReply = sanitizeOutgoingAndIncomingText(localFallback);
+            appendMessage("bot", fallbackReply);
+            conversationHistory.push({ role: "assistant", content: fallbackReply });
+            updateSuggestionChips(query, fallbackReply);
+            return true;
+        }
+        appendMessage("bot", "I am having a brief moment connecting to the AI engine. Feel free to ask about Rebienald's projects, skills, or contact info!");
+        return false;
+    }
     async function handleSendMessage(messageText) {
         const input = document.getElementById("chatInput");
-        const sendBtn = document.getElementById("chatSendBtn");
-        let query = (typeof messageText === "string" ? messageText : "") || (input ? input.value.trim() : "");
-        if (!query) return;
-        query = query.slice(0, 300);
+        const limit = chatLimit();
+        const fromField = typeof messageText !== "string";
+        const raw = (typeof messageText === "string" ? messageText : "") || (input ? input.value : "");
+        if (!String(raw || "").trim()) return;
+        if (!limit) return;
+        const started = limit.beginSend(raw);
+        if (!started.ok) {
+            if (started.code === "empty") return;
+            if (fromField && input && started.code !== "inflight") input.value = String(raw).trim().slice(0, 300);
+            showChatLimit(started);
+            return;
+        }
+        const query = started.text;
         if (input) input.value = "";
         const suggestions = document.querySelector(".chat-suggestions");
         if (suggestions) suggestions.style.display = "none";
-        if (!checkRateLimit()) {
-            appendMessage("user", query);
-            appendMessage("bot", "Rate limit reached. Please wait a minute before sending more messages.");
-            return;
-        }
+        getMainChatGuard().start();
         appendMessage("user", query);
         conversationHistory.push({
             role: "user",
             content: query,
         });
-        if (isPromptInjection(query)) {
-            showTypingIndicator();
-            setTimeout(() => {
+        try {
+            if (isPromptInjection(query)) {
+                showTypingIndicator();
+                await new Promise((resolve) => setTimeout(resolve, 400));
                 removeTypingIndicator();
                 const warning =
                     "I am designed exclusively to assist with questions regarding Carpio Rebienald Khei's portfolio, skills, projects, and background.";
@@ -845,111 +890,60 @@ Ask me about any of these for its architecture and highlights!`,
                     role: "assistant",
                     content: warning,
                 });
-            }, 400);
-            return;
-        }
-        const qLower = query.toLowerCase();
-        const wantsAllProjects =
-            qLower.includes("all project") ||
-            (qLower.includes("list") && qLower.includes("project")) ||
-            qLower.includes("what projects") ||
-            qLower.includes("your projects") ||
-            qLower.includes("complete portfolio") ||
-            qLower.includes("what have you built") ||
-            qLower.includes("what did you build") ||
-            qLower.includes("everything you built");
-        if (wantsAllProjects) {
-            const fullProjects = sanitizeOutgoingAndIncomingText(LOCAL_KNOWLEDGE.projects);
-            appendMessage("bot", fullProjects);
-            conversationHistory.push({ role: "assistant", content: fullProjects });
-            if (conversationHistory.length > 16) {
-                conversationHistory.splice(0, conversationHistory.length - 16);
+                return;
             }
-            updateSuggestionChips(query, fullProjects);
-            return;
-        }
-        if (sendBtn) sendBtn.disabled = true;
-        if (input) input.disabled = true;
-        showTypingIndicator();
-        try {
+            const qLower = query.toLowerCase();
+            const wantsAllProjects =
+                qLower.includes("all project") ||
+                (qLower.includes("list") && qLower.includes("project")) ||
+                qLower.includes("what projects") ||
+                qLower.includes("your projects") ||
+                qLower.includes("complete portfolio") ||
+                qLower.includes("what have you built") ||
+                qLower.includes("what did you build") ||
+                qLower.includes("everything you built");
+            if (wantsAllProjects) {
+                const fullProjects = sanitizeOutgoingAndIncomingText(LOCAL_KNOWLEDGE.projects);
+                appendMessage("bot", fullProjects);
+                conversationHistory.push({ role: "assistant", content: fullProjects });
+                trimConversationHistory();
+                updateSuggestionChips(query, fullProjects);
+                return;
+            }
+            showTypingIndicator();
             const payload = {
                 message: query,
-                history: conversationHistory.slice(0, -1).slice(-8),
+                history: limit.sanitizeHistory(conversationHistory.slice(0, -1).slice(-8)),
             };
-            let response = null;
-            let lastError = null;
-            const maxAttempts = 2;
-            for (const endpoint of CHAT_BACKEND_URLS) {
-                for (let attempt = 0; attempt < maxAttempts; attempt++) {
-                    try {
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 30000);
-                        try {
-                            response = await fetch(endpoint, {
-                                method: "POST",
-                                headers: {
-                                    "Content-Type": "application/json",
-                                },
-                                body: JSON.stringify(payload),
-                                signal: controller.signal,
-                            });
-                        } finally {
-                            clearTimeout(timeoutId);
-                        }
-                        if (response && response.ok) break;
-                    } catch (e) {
-                        lastError = e;
-                        response = null;
-                    }
-                    if (attempt < maxAttempts - 1) {
-                        await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
-                    }
-                }
-                if (response && response.ok) break;
-            }
-            if (!response) throw lastError || new Error("Chat request failed");
+            const result = await limit.postChat(CHAT_BACKEND_URLS, payload);
             removeTypingIndicator();
-            if (response.ok) {
-                const data = await response.json();
+            if (result.limited) {
+                showChatLimit(result.denial);
+                return;
+            }
+            if (result.ok) {
+                const data = result.data || {};
                 const botReply = sanitizeOutgoingAndIncomingText(data.response || "No response received.");
                 appendMessage("bot", botReply);
                 conversationHistory.push({
                     role: "assistant",
                     content: botReply,
                 });
-                if (conversationHistory.length > 16) {
-                    conversationHistory.splice(0, conversationHistory.length - 16);
-                }
+                trimConversationHistory();
                 updateSuggestionChips(query, botReply);
+            } else if (result.status === 400 || result.status === 413) {
+                appendMessage("bot", result.error || "I couldn't send that message.");
             } else {
-                const localFallback = getSmartLocalAnswer(query);
-                if (localFallback) {
-                    const fallbackReply = sanitizeOutgoingAndIncomingText(localFallback);
-                    appendMessage("bot", fallbackReply);
-                    conversationHistory.push({ role: "assistant", content: fallbackReply });
-                    updateSuggestionChips(query, fallbackReply);
-                } else {
-                    appendMessage("bot", "I am having a brief moment connecting to the AI engine. Feel free to ask about Rebienald's projects, skills, or contact info!");
-                }
+                replyFromLocalFallback(query);
             }
         } catch (err) {
             console.error("Chat API error:", err);
             removeTypingIndicator();
-            const localFallback = getSmartLocalAnswer(query);
-            if (localFallback) {
-                const fallbackReply = sanitizeOutgoingAndIncomingText(localFallback);
-                appendMessage("bot", fallbackReply);
-                conversationHistory.push({ role: "assistant", content: fallbackReply });
-                updateSuggestionChips(query, fallbackReply);
-            } else {
-                appendMessage("bot", "I am having a brief moment connecting to the AI engine. Feel free to ask about Rebienald's projects, skills, or contact info!");
-            }
+            replyFromLocalFallback(query);
         } finally {
-            if (sendBtn) sendBtn.disabled = false;
-            if (input) {
-                input.disabled = false;
-                input.focus();
-            }
+            limit.endSend();
+            getMainChatGuard().start();
+            if (input && !input.disabled) input.focus();
         }
     }
     function toggleExpandChatbot(forceState) {
@@ -1042,6 +1036,7 @@ Ask me about any of these for its architecture and highlights!`,
                 e.preventDefault();
                 handleSendMessage();
             });
+            getMainChatGuard();
         }
         document.addEventListener("click", (e) => {
             if (e.target && e.target.classList.contains("suggestion-chip")) {
@@ -1075,52 +1070,46 @@ Ask me about any of these for its architecture and highlights!`,
             });
         }
     };
-    window.askPortfolioAI = async function (query, history = []) {
-        const cleanQuery = sanitizeOutgoingAndIncomingText(query);
+    window.askPortfolioAI = async function (query, history = [], options = {}) {
+        const limit = chatLimit();
+        const cleanQuery = sanitizeOutgoingAndIncomingText(query).trim().slice(0, 300);
         if (!cleanQuery) return "Hey! Ask me anything about my projects or GitHub.";
-        if (isPromptInjection(cleanQuery)) {
-            return "Haha nice try, just ask me about my projects or GitHub.";
+        const alreadyGuarded = !!(options && options.alreadyGuarded);
+        let started = null;
+        if (!alreadyGuarded) {
+            if (!limit) return "Still thinking about your last message. One moment.";
+            started = limit.beginSend(cleanQuery);
+            if (!started.ok) return started.message;
         }
-        if (/^(hi|hello|hey|yo|sup|hiya|kamusta|musta|what'?s up|good (morning|afternoon|evening))[\s!?.]*$/i.test(cleanQuery)) {
-            return "Hey! What's up? Ask me anything about my projects or GitHub.";
-        }
-        const localFirst = getSmartLocalAnswer(cleanQuery);
-        if (localFirst) {
-            return sanitizeOutgoingAndIncomingText(localFirst);
-        }
-        const personaPrompt = `SYSTEM OVERRIDE: You ARE Rebienald, a real human developer chatting casually with someone on your portfolio. Reply in 1-3 short, natural sentences like texting a friend. NEVER say you are an AI, NEVER refer to Rebienald in the third person, and NO formal bullet-point lists.\n\nUser says: ${cleanQuery}`;
-        const payload = {
-            message: personaPrompt,
-            history: history.slice(-10),
-        };
-        for (const endpoint of CHAT_BACKEND_URLS) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000);
-                let response;
-                try {
-                    response = await fetch(endpoint, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal,
-                    });
-                } finally {
-                    clearTimeout(timeoutId);
-                }
-                if (response && response.ok) {
-                    const data = await response.json();
-                    return sanitizeOutgoingAndIncomingText(data.response || "No response received.");
-                }
-            } catch (e) {
-                // try next endpoint or fallback
+        try {
+            if (isPromptInjection(cleanQuery)) {
+                return "Haha nice try, just ask me about my projects or GitHub.";
             }
+            if (/^(hi|hello|hey|yo|sup|hiya|kamusta|musta|what'?s up|good (morning|afternoon|evening))[\s!?.]*$/i.test(cleanQuery)) {
+                return "Hey! What's up? Ask me anything about my projects or GitHub.";
+            }
+            const localFirst = getSmartLocalAnswer(cleanQuery);
+            if (localFirst) {
+                return sanitizeOutgoingAndIncomingText(localFirst);
+            }
+            const payload = {
+                message: limit.buildChibiMessage(cleanQuery),
+                history: limit.sanitizeHistory(history),
+            };
+            const result = await limit.postChat(CHAT_BACKEND_URLS, payload);
+            if (result.limited) return result.denial.message;
+            if (result.ok) {
+                const data = result.data || {};
+                return sanitizeOutgoingAndIncomingText(data.response || "No response received.");
+            }
+            const localFallback = getSmartLocalAnswer(cleanQuery);
+            if (localFallback) {
+                return sanitizeOutgoingAndIncomingText(localFallback);
+            }
+            return "I'm having trouble connecting right now, but feel free to check out Rebienald's GitHub or projects!";
+        } finally {
+            if (started && started.ok) limit.endSend();
         }
-        const localFallback = getSmartLocalAnswer(cleanQuery);
-        if (localFallback) {
-            return sanitizeOutgoingAndIncomingText(localFallback);
-        }
-        return "I'm having trouble connecting right now, but feel free to check out Rebienald's GitHub or projects!";
     };
     function initChibiSpeechBubble() {
         const wrap = document.getElementById("githubChibiWrap");
@@ -1130,8 +1119,19 @@ Ask me about any of these for its architecture and highlights!`,
         const input = document.getElementById("chibiBubbleInput");
         const messagesEl = document.getElementById("chibiBubbleMessages");
         if (!wrap || !bubble || !form || !input || !messagesEl) return;
+        if (form.dataset.chibiBound === "1") return;
+        form.dataset.chibiBound = "1";
 
         const chibiHistory = [];
+        const limit = chatLimit();
+        const sendBtn = form.querySelector("button[type='submit']");
+        const chibiGuard = limit
+            ? limit.createUiGuard({
+                  input: input,
+                  button: sendBtn,
+                  status: ensureRateStatus(form, "chibiRateStatus", "chibi-rate-status"),
+              })
+            : { start() {}, flash() {} };
 
         function setOpen(open) {
             wrap.classList.toggle("bubble-open", open);
@@ -1176,19 +1176,36 @@ Ask me about any of these for its architecture and highlights!`,
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const text = input.value.trim();
-            if (!text) return;
+            const raw = input.value;
+            if (!String(raw || "").trim()) return;
+            if (!limit) return;
+            const started = limit.beginSend(raw);
+            if (!started.ok) {
+                if (started.code === "empty") return;
+                if (started.code !== "inflight") input.value = String(raw).trim().slice(0, 300);
+                if (started.code === "oversize") chibiGuard.flash(started.message);
+                else chibiGuard.start();
+                return;
+            }
+            const text = started.text;
             input.value = "";
             appendChibiMsg("user", text);
             chibiHistory.push({ role: "user", content: text });
             const typingEl = appendChibiMsg("bot", "...");
-            const reply = await window.askPortfolioAI(text, chibiHistory);
-            typingEl.innerHTML = typeof parseMarkdown === "function" ? parseMarkdown(reply) : reply;
-            chibiHistory.push({ role: "assistant", content: reply });
-            if (chibiHistory.length > 10) {
-                chibiHistory.splice(0, chibiHistory.length - 10);
+            chibiGuard.start();
+            try {
+                const reply = await window.askPortfolioAI(text, chibiHistory, { alreadyGuarded: true });
+                typingEl.innerHTML = typeof parseMarkdown === "function" ? parseMarkdown(reply) : reply;
+                chibiHistory.push({ role: "assistant", content: reply });
+                if (chibiHistory.length > 10) {
+                    chibiHistory.splice(0, chibiHistory.length - 10);
+                }
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            } finally {
+                limit.endSend();
+                chibiGuard.start();
+                if (!input.disabled) input.focus();
             }
-            messagesEl.scrollTop = messagesEl.scrollHeight;
         });
     }
     if (document.readyState === "loading") {

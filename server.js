@@ -25,6 +25,13 @@ try {
 }
 
 const { getRAGContext, queryAI } = require("./shared_rag.js");
+const {
+    enforceChatRateLimit,
+    releaseChatRateLimit,
+    prepareChatPayload,
+    readLimitedBody,
+    MAX_CHAT_BODY_BYTES,
+} = require("./lib/chatRateLimit.js");
 
 const PORT = process.env.PORT || 10000;
 
@@ -289,45 +296,54 @@ http.createServer(async (req, res) => {
         return;
     }
     if (req.url === "/api/chat" && req.method === "POST") {
-        let body = "";
-        req.on("data", (chunk) => (body += chunk));
-        req.on("end", async () => {
-            try {
-                const parsed = JSON.parse(body || "{}");
-                const userMsg = (parsed.message || "").trim().slice(0, 300);
-                const history = Array.isArray(parsed.history) ? parsed.history : [];
-                if (!userMsg) {
-                    res.writeHead(400, {
-                        "Content-Type": "application/json",
-                    });
-                    return res.end(
-                        JSON.stringify({
-                            error: "Message is required",
-                        })
+        readLimitedBody(req, MAX_CHAT_BODY_BYTES)
+            .then(async ({ tooBig, body }) => {
+                const sendJson = (status, payload, extraHeaders) => {
+                    res.writeHead(status, Object.assign({ "Content-Type": "application/json" }, extraHeaders || {}));
+                    res.end(JSON.stringify(payload));
+                };
+                if (tooBig) {
+                    return sendJson(413, { error: "Message is too large." });
+                }
+                let parsed;
+                try {
+                    parsed = JSON.parse(body || "{}");
+                } catch (err) {
+                    return sendJson(400, { error: "Invalid JSON body" });
+                }
+                const prepared = prepareChatPayload(parsed);
+                if (!prepared.ok) {
+                    return sendJson(prepared.status, { error: prepared.error });
+                }
+                const limit = enforceChatRateLimit(req, prepared.message);
+                if (!limit.allowed) {
+                    return sendJson(
+                        429,
+                        {
+                            error: limit.error,
+                            retryAfter: limit.retryAfter,
+                            code: limit.code,
+                        },
+                        { "Retry-After": String(limit.retryAfter) }
                     );
                 }
-                const ragContext = await getRAGContext(userMsg, history);
-                const reply = await queryAI(userMsg, ragContext, history);
-                res.writeHead(200, {
-                    "Content-Type": "application/json",
-                });
-                res.end(
-                    JSON.stringify({
+                try {
+                    const ragContext = await getRAGContext(prepared.message, prepared.history);
+                    const reply = await queryAI(prepared.message, ragContext, prepared.history);
+                    return sendJson(200, {
                         status: "success",
                         response: reply,
-                    })
-                );
-            } catch (err) {
-                res.writeHead(500, {
-                    "Content-Type": "application/json",
-                });
-                res.end(
-                    JSON.stringify({
-                        error: "Server Error",
-                    })
-                );
-            }
-        });
+                    });
+                } catch (err) {
+                    return sendJson(500, { error: "Server Error" });
+                } finally {
+                    releaseChatRateLimit(req);
+                }
+            })
+            .catch(() => {
+                res.writeHead(500, { "Content-Type": "application/json" });
+                res.end(JSON.stringify({ error: "Server Error" }));
+            });
         return;
     }
     if ((req.url === "/api/contact" || req.url === "/api/send") && req.method === "POST") {

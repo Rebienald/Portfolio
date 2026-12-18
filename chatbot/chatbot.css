@@ -480,6 +480,19 @@ body.dark-mode {
     color: #ffffff;
 }
 
+.chat-rate-notice {
+    margin: 0;
+    padding: 8px 16px 0;
+    background: #111111;
+    color: #fde68a;
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.chat-rate-notice:empty {
+    display: none;
+}
+
 .chat-input-form {
     padding: 14px 16px;
     background: #111111;
@@ -504,6 +517,11 @@ body.dark-mode {
 .chat-input:focus {
     border-color: rgba(255, 255, 255, 0.7);
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+
+.chat-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
 .chat-send-btn {

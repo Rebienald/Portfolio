@@ -2,7 +2,10 @@
   "name": "rebkhei",
   "version": "1.0.0",
   "description": "Portfolio Website with AI Chatbot",
-  "main": "index.html"
+  "main": "index.html",
+  "scripts": {
+    "test": "node scripts/verify-chat-rate-limit.js"
+  }
 }
 
 

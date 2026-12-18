@@ -259,10 +259,10 @@
         />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-        <link rel="stylesheet" href="index/styles.css?v=20261205-7" />
+        <link rel="stylesheet" href="index/styles.css?v=20261218-rl1" />
 
         <link rel="stylesheet" href="index/theme.css" />
-        <link rel="stylesheet" href="chatbot/chatbot.css?v=20261205-3" />
+        <link rel="stylesheet" href="chatbot/chatbot.css?v=20261218-rl1" />
 
         <script type="application/ld+json">
             {
@@ -598,6 +598,7 @@
                             <div class="chibi-bubble-messages" id="chibiBubbleMessages">
                                 <div class="chibi-msg chibi-msg-bot">Hey! Ask me anything about my GitHub or projects!</div>
                             </div>
+                            <p class="chibi-rate-status" id="chibiRateStatus" role="status" aria-live="polite"></p>
                             <form class="chibi-bubble-form" id="chibiBubbleForm">
                                 <input
                                     type="text"
@@ -1891,8 +1892,10 @@
         <script src="index/script.js?v=20261205-2" defer></script>
         <script src="index/boot.js?v=20261214-1" defer></script>
 
-        <script src="chatbot/chatbot.js?v=20261205-3" defer></script>
-        <script src="chatbot/chibi-chat.js?v=20261215-1" defer></script>
+        <script src="chatbot/rate-limit-config.js?v=20261218-rl1" defer></script>
+        <script src="chatbot/rate-limit.js?v=20261218-rl1" defer></script>
+        <script src="chatbot/chatbot.js?v=20261218-rl1" defer></script>
+        <script src="chatbot/chibi-chat.js?v=20261218-rl1" defer></script>
 
         <script src="index/backgrounds.js"></script>
     </body>
