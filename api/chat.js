@@ -1,4 +1,10 @@
 const { getRAGContext, queryAI, saveToGeneralBrain } = require("../shared_rag.js");
+const {
+    enforceChatRateLimit,
+    releaseChatRateLimit,
+    prepareChatPayload,
+    MAX_CHAT_BODY_BYTES,
+} = require("../lib/chatRateLimit.js");
 
 module.exports = async function handler(req, res) {
     res.setHeader("Access-Control-Allow-Origin", "*");
@@ -12,28 +18,53 @@ module.exports = async function handler(req, res) {
             error: "Method not allowed",
         });
     }
+    let acquired = false;
     try {
-        const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
-        const userMsg = (body.message || "").trim().slice(0, 300);
-        const history = Array.isArray(body.history) ? body.history : [];
-        const sessionId = String(body.session_id || body.sessionId || "anonymous").slice(0, 80);
-        if (!userMsg) {
-            return res.status(400).json({
-                error: "Message is required",
+        if (typeof req.body === "string" && Buffer.byteLength(req.body) > MAX_CHAT_BODY_BYTES) {
+            return res.status(413).json({
+                error: "Message is too large.",
             });
         }
-        const ragContext = await getRAGContext(userMsg, history);
-        const reply = await queryAI(userMsg, ragContext, history);
+        let body = req.body;
+        if (typeof body === "string") {
+            try {
+                body = JSON.parse(body || "{}");
+            } catch (err) {
+                return res.status(400).json({
+                    error: "Invalid JSON body",
+                });
+            }
+        }
+        const prepared = prepareChatPayload(body || {});
+        if (!prepared.ok) {
+            return res.status(prepared.status).json({
+                error: prepared.error,
+            });
+        }
+        const limit = enforceChatRateLimit(req, prepared.message);
+        if (!limit.allowed) {
+            res.setHeader("Retry-After", String(limit.retryAfter));
+            return res.status(429).json({
+                error: limit.error,
+                retryAfter: limit.retryAfter,
+                code: limit.code,
+            });
+        }
+        acquired = true;
+        const ragContext = await getRAGContext(prepared.message, prepared.history);
+        const reply = await queryAI(prepared.message, ragContext, prepared.history);
         res.status(200).json({
             status: "success",
             response: reply,
         });
-        saveToGeneralBrain(sessionId, userMsg, reply).catch(() => {});
+        saveToGeneralBrain(prepared.sessionId, prepared.message, reply).catch(() => {});
         return;
     } catch (err) {
         console.error("API Chat Handler Error:", err);
         return res.status(500).json({
             error: "Server Error",
         });
+    } finally {
+        if (acquired) releaseChatRateLimit(req);
     }
 };

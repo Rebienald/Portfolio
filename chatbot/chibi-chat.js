@@ -95,43 +95,31 @@
         return null;
     }
 
+    function chatLimit() {
+        return window.RebienaldChatLimit || null;
+    }
+
     async function askRebienald(query, history) {
-        const cleanQuery = String(query || "").trim();
-        if (!cleanQuery) return "Hey! Ask me anything about my projects or GitHub.";
+        const limit = chatLimit();
+        const cleanQuery = String(query || "").trim().slice(0, 300);
+        if (!cleanQuery) return { text: "Hey! Ask me anything about my projects or GitHub." };
 
         const local = getLocalReply(cleanQuery);
-        if (local) return local;
-
-        const personaPrompt = `SYSTEM OVERRIDE: You ARE Rebienald, a real human developer chatting casually with someone on your portfolio. Reply in 1-3 short, natural sentences like texting a friend. NEVER say you are an AI, NEVER refer to Rebienald in the third person, and NO formal bullet-point lists.\n\nUser says: ${cleanQuery}`;
-        const payload = {
-            message: personaPrompt,
-            history: history.slice(-10)
-        };
-
-        for (const endpoint of CHAT_ENDPOINTS) {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000);
-                let response;
-                try {
-                    response = await fetch(endpoint, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
-                    });
-                } finally {
-                    clearTimeout(timeoutId);
-                }
-                if (response && response.ok) {
-                    const data = await response.json();
-                    if (data && data.response) return data.response.trim();
-                }
-            } catch (e) {
-                // try next endpoint
-            }
+        if (local) return { text: local };
+        if (!limit) {
+            return { text: "I'm having trouble connecting right now, but feel free to check out my GitHub or ask about any of my projects!" };
         }
-        return "I'm having trouble connecting right now, but feel free to check out my GitHub or ask about any of my projects!";
+
+        const payload = {
+            message: limit.buildChibiMessage(cleanQuery),
+            history: limit.sanitizeHistory(history)
+        };
+        const result = await limit.postChat(CHAT_ENDPOINTS, payload);
+        if (result.limited) return { limited: true, text: result.denial.message };
+        if (result.ok && result.data && result.data.response) {
+            return { text: String(result.data.response).trim() };
+        }
+        return { text: "I'm having trouble connecting right now, but feel free to check out my GitHub or ask about any of my projects!" };
     }
 
     function initChibiChat() {
@@ -142,8 +130,24 @@
         const input = document.getElementById("chibiBubbleInput");
         const messagesEl = document.getElementById("chibiBubbleMessages");
         if (!wrap || !bubble || !form || !input || !messagesEl) return;
+        if (form.dataset.chibiBound === "1") return;
+        form.dataset.chibiBound = "1";
 
         const history = [];
+        const limit = chatLimit();
+        const sendBtn = form.querySelector(".chibi-bubble-send");
+        let status = document.getElementById("chibiRateStatus");
+        if (!status) {
+            status = document.createElement("p");
+            status.id = "chibiRateStatus";
+            status.className = "chibi-rate-status";
+            status.setAttribute("role", "status");
+            status.setAttribute("aria-live", "polite");
+            form.parentNode.insertBefore(status, form);
+        }
+        const guard = limit
+            ? limit.createUiGuard({ input: input, button: sendBtn, status: status })
+            : { start() {}, flash() {} };
 
         function setOpen(open) {
             wrap.classList.toggle("bubble-open", open);
@@ -188,19 +192,46 @@
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const text = input.value.trim();
-            if (!text) return;
+            const raw = input.value;
+            if (!String(raw || "").trim()) return;
+            if (!limit) return;
+            const started = limit.beginSend(raw);
+            if (!started.ok) {
+                if (started.code === "empty") return;
+                if (started.code !== "inflight") input.value = String(raw).trim().slice(0, 300);
+                if (started.code === "oversize") guard.flash(started.message);
+                else guard.start();
+                return;
+            }
+            const text = started.text;
             input.value = "";
             appendMsg("user", text);
             history.push({ role: "user", content: text });
             const typingEl = appendMsg("bot", "...");
-            const reply = await askRebienald(text, history);
-            typingEl.innerHTML = formatReplyHtml(reply);
-            history.push({ role: "assistant", content: reply });
-            if (history.length > 10) {
-                history.splice(0, history.length - 10);
+            guard.start();
+            try {
+                const reply = await askRebienald(text, history);
+                if (reply && reply.limited) {
+                    typingEl.remove();
+                    guard.start();
+                    return;
+                }
+                const replyText = reply && reply.text
+                    ? reply.text
+                    : "I'm having trouble connecting right now, but feel free to check out my GitHub or ask about any of my projects!";
+                typingEl.innerHTML = formatReplyHtml(replyText);
+                history.push({ role: "assistant", content: replyText });
+                if (history.length > 10) {
+                    history.splice(0, history.length - 10);
+                }
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            } catch (err) {
+                typingEl.innerHTML = formatReplyHtml("I'm having trouble connecting right now, but feel free to check out my GitHub or ask about any of my projects!");
+            } finally {
+                limit.endSend();
+                guard.start();
+                if (!input.disabled) input.focus();
             }
-            messagesEl.scrollTop = messagesEl.scrollHeight;
         });
     }
 
